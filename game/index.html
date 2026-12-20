@@ -42,10 +42,16 @@
 </div>
 <script type="application/json" id="game-outline">
 {
-  "title": "THERMAL DEBT — altitude is borrowed: climb only where the sun pays, dive to buy speed: 36 courses, 5 aircraft, 24 upgrades, 30 medals",
+  "title": "THERMAL DEBT — altitude is borrowed: climb only where the sun pays, dive to buy speed: 144 courses, 5 aircraft, 24 upgrades, 60 medals",
   "law": "Altitude is borrowed from the sun. Outside a sun-heated thermal the aircraft always sinks; inside one, rising air carries it up. Diving trades altitude for airspeed, climbing trades it back. Cloud shadow cools the air and sink grows x1.8. Nose up too slow and the wing stalls. Thread every gold ring, then land before the debt comes due.",
   "view": "Chase camera behind the aircraft over painted 3D terrain (hills and valleys), with a cockpit view toggle (key C).",
-  "counts": {"courses": 36, "aircraft": 5, "upgrades": 24, "medals": 30, "regions": 9, "windTiers": 4},
+  "counts": {"courses": 144, "aircraft": 5, "upgrades": 24, "medals": 60, "regions": 12, "windTiers": 4, "routes": 3},
+  "courseSystem": "144 courses = 12 regions x 4 wind tiers (Calm, Breeze, Gusting, Wild) x 3 route variants (Short Hop, Grand Tour, Sky Ladder). Each route variant is a row of the ROUTES table in the source: a length multiplier, extra rings, extra thermals, a wind bias, a ring-height bias and a lateral spread, so every course has its own length, ring count and placement, thermal layout, par/gold/silver/bronze times, reward, cloud-shadow placement and runway position.",
+  "routes": [
+    {"name": "Short Hop", "lenMul": 0.82, "ringAdd": 0, "thermalAdd": 0, "windBias": 0.0, "yBias": 0, "zSpread": 0.85, "thermalStrMul": 1.0},
+    {"name": "Grand Tour", "lenMul": 1.0, "ringAdd": 2, "thermalAdd": 1, "windBias": 0.4, "yBias": 12, "zSpread": 1.0, "thermalStrMul": 1.05},
+    {"name": "Sky Ladder", "lenMul": 1.24, "ringAdd": 3, "thermalAdd": 2, "windBias": -0.6, "yBias": 46, "zSpread": 1.15, "thermalStrMul": 1.12}
+  ],
   "controls": {
     "pitch": "ArrowUp/ArrowDown or W/S",
     "bankSteer": "ArrowLeft/ArrowRight or A/D (bank steers laterally, sharpens pitch, adds sink)",
@@ -53,17 +59,20 @@
     "camera": "C toggles chase/cockpit view",
     "pause": "P", "restart": "R", "menu": "Esc"
   },
-  "regions": ["Sunrise Bay","Ember Gorge","Frost Peak","Dune Sea","Coral Chain","Red Mesa","Lagoon Hop","Summit Ridge","Palm Shoals"],
+  "regions": ["Sunrise Bay","Ember Gorge","Frost Peak","Dune Sea","Coral Chain","Red Mesa","Lagoon Hop","Summit Ridge","Palm Shoals","Aurora Fjord","Saffron Steppe","Twilight Reef"],
   "courses": [
-    "Sunrise Bay Calm","Sunrise Bay Breeze","Sunrise Bay Gusting","Sunrise Bay Wild",
-    "Ember Gorge Calm","Ember Gorge Breeze","Ember Gorge Gusting","Ember Gorge Wild",
-    "Frost Peak Calm","Frost Peak Breeze","Frost Peak Gusting","Frost Peak Wild",
-    "Dune Sea Calm","Dune Sea Breeze","Dune Sea Gusting","Dune Sea Wild",
-    "Coral Chain Calm","Coral Chain Breeze","Coral Chain Gusting","Coral Chain Wild",
-    "Red Mesa Calm","Red Mesa Breeze","Red Mesa Gusting","Red Mesa Wild",
-    "Lagoon Hop Calm","Lagoon Hop Breeze","Lagoon Hop Gusting","Lagoon Hop Wild",
-    "Summit Ridge Calm","Summit Ridge Breeze","Summit Ridge Gusting","Summit Ridge Wild",
-    "Palm Shoals Calm","Palm Shoals Breeze","Palm Shoals Gusting","Palm Shoals Wild"
+    "Sunrise Bay Calm Short Hop","Sunrise Bay Calm Grand Tour","Sunrise Bay Calm Sky Ladder","Sunrise Bay Breeze Short Hop","Sunrise Bay Breeze Grand Tour","Sunrise Bay Breeze Sky Ladder","Sunrise Bay Gusting Short Hop","Sunrise Bay Gusting Grand Tour","Sunrise Bay Gusting Sky Ladder","Sunrise Bay Wild Short Hop","Sunrise Bay Wild Grand Tour","Sunrise Bay Wild Sky Ladder",
+    "Ember Gorge Calm Short Hop","Ember Gorge Calm Grand Tour","Ember Gorge Calm Sky Ladder","Ember Gorge Breeze Short Hop","Ember Gorge Breeze Grand Tour","Ember Gorge Breeze Sky Ladder","Ember Gorge Gusting Short Hop","Ember Gorge Gusting Grand Tour","Ember Gorge Gusting Sky Ladder","Ember Gorge Wild Short Hop","Ember Gorge Wild Grand Tour","Ember Gorge Wild Sky Ladder",
+    "Frost Peak Calm Short Hop","Frost Peak Calm Grand Tour","Frost Peak Calm Sky Ladder","Frost Peak Breeze Short Hop","Frost Peak Breeze Grand Tour","Frost Peak Breeze Sky Ladder","Frost Peak Gusting Short Hop","Frost Peak Gusting Grand Tour","Frost Peak Gusting Sky Ladder","Frost Peak Wild Short Hop","Frost Peak Wild Grand Tour","Frost Peak Wild Sky Ladder",
+    "Dune Sea Calm Short Hop","Dune Sea Calm Grand Tour","Dune Sea Calm Sky Ladder","Dune Sea Breeze Short Hop","Dune Sea Breeze Grand Tour","Dune Sea Breeze Sky Ladder","Dune Sea Gusting Short Hop","Dune Sea Gusting Grand Tour","Dune Sea Gusting Sky Ladder","Dune Sea Wild Short Hop","Dune Sea Wild Grand Tour","Dune Sea Wild Sky Ladder",
+    "Coral Chain Calm Short Hop","Coral Chain Calm Grand Tour","Coral Chain Calm Sky Ladder","Coral Chain Breeze Short Hop","Coral Chain Breeze Grand Tour","Coral Chain Breeze Sky Ladder","Coral Chain Gusting Short Hop","Coral Chain Gusting Grand Tour","Coral Chain Gusting Sky Ladder","Coral Chain Wild Short Hop","Coral Chain Wild Grand Tour","Coral Chain Wild Sky Ladder",
+    "Red Mesa Calm Short Hop","Red Mesa Calm Grand Tour","Red Mesa Calm Sky Ladder","Red Mesa Breeze Short Hop","Red Mesa Breeze Grand Tour","Red Mesa Breeze Sky Ladder","Red Mesa Gusting Short Hop","Red Mesa Gusting Grand Tour","Red Mesa Gusting Sky Ladder","Red Mesa Wild Short Hop","Red Mesa Wild Grand Tour","Red Mesa Wild Sky Ladder",
+    "Lagoon Hop Calm Short Hop","Lagoon Hop Calm Grand Tour","Lagoon Hop Calm Sky Ladder","Lagoon Hop Breeze Short Hop","Lagoon Hop Breeze Grand Tour","Lagoon Hop Breeze Sky Ladder","Lagoon Hop Gusting Short Hop","Lagoon Hop Gusting Grand Tour","Lagoon Hop Gusting Sky Ladder","Lagoon Hop Wild Short Hop","Lagoon Hop Wild Grand Tour","Lagoon Hop Wild Sky Ladder",
+    "Summit Ridge Calm Short Hop","Summit Ridge Calm Grand Tour","Summit Ridge Calm Sky Ladder","Summit Ridge Breeze Short Hop","Summit Ridge Breeze Grand Tour","Summit Ridge Breeze Sky Ladder","Summit Ridge Gusting Short Hop","Summit Ridge Gusting Grand Tour","Summit Ridge Gusting Sky Ladder","Summit Ridge Wild Short Hop","Summit Ridge Wild Grand Tour","Summit Ridge Wild Sky Ladder",
+    "Palm Shoals Calm Short Hop","Palm Shoals Calm Grand Tour","Palm Shoals Calm Sky Ladder","Palm Shoals Breeze Short Hop","Palm Shoals Breeze Grand Tour","Palm Shoals Breeze Sky Ladder","Palm Shoals Gusting Short Hop","Palm Shoals Gusting Grand Tour","Palm Shoals Gusting Sky Ladder","Palm Shoals Wild Short Hop","Palm Shoals Wild Grand Tour","Palm Shoals Wild Sky Ladder",
+    "Aurora Fjord Calm Short Hop","Aurora Fjord Calm Grand Tour","Aurora Fjord Calm Sky Ladder","Aurora Fjord Breeze Short Hop","Aurora Fjord Breeze Grand Tour","Aurora Fjord Breeze Sky Ladder","Aurora Fjord Gusting Short Hop","Aurora Fjord Gusting Grand Tour","Aurora Fjord Gusting Sky Ladder","Aurora Fjord Wild Short Hop","Aurora Fjord Wild Grand Tour","Aurora Fjord Wild Sky Ladder",
+    "Saffron Steppe Calm Short Hop","Saffron Steppe Calm Grand Tour","Saffron Steppe Calm Sky Ladder","Saffron Steppe Breeze Short Hop","Saffron Steppe Breeze Grand Tour","Saffron Steppe Breeze Sky Ladder","Saffron Steppe Gusting Short Hop","Saffron Steppe Gusting Grand Tour","Saffron Steppe Gusting Sky Ladder","Saffron Steppe Wild Short Hop","Saffron Steppe Wild Grand Tour","Saffron Steppe Wild Sky Ladder",
+    "Twilight Reef Calm Short Hop","Twilight Reef Calm Grand Tour","Twilight Reef Calm Sky Ladder","Twilight Reef Breeze Short Hop","Twilight Reef Breeze Grand Tour","Twilight Reef Breeze Sky Ladder","Twilight Reef Gusting Short Hop","Twilight Reef Gusting Grand Tour","Twilight Reef Gusting Sky Ladder","Twilight Reef Wild Short Hop","Twilight Reef Wild Grand Tour","Twilight Reef Wild Sky Ladder"
   ],
   "aircraft": [
     {"name":"Sparrow ST-1","sink":1.15,"lift":1.00,"cruiseKmh":137,"topKmh":223,"stallKmh":58},
@@ -81,12 +90,18 @@
     "Lightframe I (stall -1.2 m/s)","Lightframe II","Lightframe III","Lightframe IV"
   ],
   "medals": [
-    "First Flight","Ring Runner I","Ring Runner II","Ring Runner III","Golden Hour","Gold Rush",
-    "Midas Wing","Clean Sweep","Feather Landing","Dive Master","Thermal Rider","Sky Shepherd",
-    "Debt Free","Full Hangar","Tinkerer","Master Mechanic","Bay Keeper","Gorge Runner","Frost Ace",
-    "Dune Surfer","Coral Pilot","Mesa Hawk","Lagoon Leaper","Summit Sovereign","Palm Drifter",
-    "Storm Borrower","Course Cartographer","Debt Collector","Shadow Dancer","Stall Survivor"
-  ]
+    "First Flight","Ring Runner I","Ring Runner II","Ring Runner III","Ring Runner IV","Ring Runner V",
+    "Golden Hour","Gold Rush","Midas Wing","Sun Tycoon","Altitude Banker","Clean Sweep",
+    "Feather Landing","Feather Flock","Runway Regular","Runway Master","Dive Master","Terminal Borrower",
+    "Thermal Rider","Sky Shepherd","Sun Shepherd","Thermal Baron","Debt Free","Rich in Altitude",
+    "Full Hangar","Tinkerer","Master Mechanic","Hangar Legend","Bay Keeper","Gorge Runner",
+    "Frost Ace","Dune Surfer","Coral Pilot","Mesa Hawk","Lagoon Leaper","Summit Sovereign",
+    "Palm Drifter","Fjord Lantern","Steppe Nomad","Reef Twilight","Storm Borrower","Storm Chaser",
+    "Four Winds","Route Explorer","Short Hop Hero","Grand Tourer","Ladder Climber","Course Cartographer",
+    "Atlas Wing","Hundred Horizons","Debt Collector","Shadow Dancer","Eclipse Borrower","Stall Survivor",
+    "Triple Sweep","Perfect Hour","Gentle Ledger","Long Haul","Sun Fed","Twelve Horizons"
+  ],
+  "medalSystem": "60 medals with live award logic in finishCourse(): ring totals (10/50/150/400/800), gold totals (1/5/12/30/60), one gold medal per region (12), one gold medal per route variant (3), finish milestones (18/50/100/144), landing totals and perfect touchdowns, dive-speed thresholds (210/260 km/h), cumulative thermal time (30/120/300/600 s), energy finishes, upgrade ownership (6/16/24), wind-tier and region coverage, clean sweeps, cloud-shadow and stall survival."
 }
 </script>
 <script>
@@ -100,7 +115,7 @@
 // ---------- deterministic RNG ----------
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 
-// ---------- data: regions (9) ----------
+// ---------- data: regions (12) ----------
 var REGIONS=[
  {name:"Sunrise Bay", sky:["#2e6fb7","#7db8e8","#ffe3a8"], sun:"#fff3b0", far:"#5b84a8", mid:"#4e7d5a", ground:["#7fae4e","#4e7d33"], hillAmp:26, base:120},
  {name:"Ember Gorge", sky:["#5a3d99","#c96f4a","#ffd9a0"], sun:"#ffe9a8", far:"#7a5a72", mid:"#8a5a3a", ground:["#b07a44","#7d4e26"], hillAmp:44, base:150},
@@ -110,40 +125,55 @@ var REGIONS=[
  {name:"Red Mesa", sky:["#4a4a9e","#c47a5a","#ffc98a"], sun:"#ffe0a0", far:"#8a5a5e", mid:"#9e5a3a", ground:["#c47a4a","#8a4a26"], hillAmp:38, base:160},
  {name:"Lagoon Hop", sky:["#2a8ab0","#7fd0d0","#eaffd8"], sun:"#fff8c8", far:"#5aa0a8", mid:"#4e9a6a", ground:["#7ab86a","#478a4e"], hillAmp:14, base:85},
  {name:"Summit Ridge", sky:["#33548e","#8ab0d8","#ffe8c0"], sun:"#ffffff", far:"#7a94b8", mid:"#5a7d6a", ground:["#8aa86a","#5a7d42"], hillAmp:66, base:200},
- {name:"Palm Shoals", sky:["#2f8fc4","#8ed0e8","#fff0b8"], sun:"#fff3b0", far:"#6aa88a", mid:"#5a9a5e", ground:["#8aba5e","#5a8a3a"], hillAmp:12, base:80}
+ {name:"Palm Shoals", sky:["#2f8fc4","#8ed0e8","#fff0b8"], sun:"#fff3b0", far:"#6aa88a", mid:"#5a9a5e", ground:["#8aba5e","#5a8a3a"], hillAmp:12, base:80},
+ {name:"Aurora Fjord", sky:["#274b7a","#7fb8a8","#d8ffe9"], sun:"#eafff2", far:"#5e8a9e", mid:"#4e7d6e", ground:["#9ec4b0","#5e8a72"], hillAmp:52, base:170},
+ {name:"Saffron Steppe", sky:["#3a7ab8","#c9b06a","#ffe9b0"], sun:"#fff0a0", far:"#b89a62", mid:"#a8863e", ground:["#d8b85e","#a88634"], hillAmp:10, base:95},
+ {name:"Twilight Reef", sky:["#3d3a7e","#8a6ab8","#ffb8c9"], sun:"#ffd9e0", far:"#6a5e8e", mid:"#4e6e7d", ground:["#5e9a8a","#38685a"], hillAmp:18, base:88}
 ];
 var TIERS=["Calm","Breeze","Gusting","Wild"];
+// Route variants: each row reshapes every region x tier course it touches.
+// lenMul scales the run to the runway, ringAdd/thermalAdd add gates and
+// lift, windBias shifts the base wind, yBias raises the ring line,
+// zSpread widens the lateral weaving, thermalStrMul strengthens lift.
+var ROUTES=[
+ {name:"Short Hop", lenMul:0.82, ringAdd:0, thermalAdd:0, windBias:0.0, yBias:0, zSpread:0.85, thermalStrMul:1.0},
+ {name:"Grand Tour", lenMul:1.0, ringAdd:2, thermalAdd:1, windBias:0.4, yBias:12, zSpread:1.0, thermalStrMul:1.05},
+ {name:"Sky Ladder", lenMul:1.24, ringAdd:3, thermalAdd:2, windBias:-0.6, yBias:46, zSpread:1.15, thermalStrMul:1.12}
+];
 
-// ---------- data: courses (36 = 9 regions x 4) ----------
+// ---------- data: courses (144 = 12 regions x 4 wind tiers x 3 routes) ----------
 function buildCourses(){
   var out=[];
-  for(var r=0;r<9;r++){
+  for(var r=0;r<12;r++){
     for(var t=0;t<4;t++){
-      var seed=1000+r*137+t*17, rng=mulberry32(seed);
-      var len=5200+r*220+t*650+Math.floor(rng()*400);       // metres to runway
-      var rings=6+t+Math.floor(rng()*3);                    // 6..11 gates
-      var thermals=3+Math.floor(rng()*3)+ (t>1?1:0);        // 3..6 columns
-      var wind=(rng()*2-1)*(2+t*2.2);                       // m/s, +tailwind
-      var par=Math.round(len/52)+rings*4;                   // seconds
-      var course={id:r*4+t, region:r, tier:t, seed:seed, len:len, wind:wind,
-        name:REGIONS[r].name+" · "+TIERS[t], par:par,
-        gold:par, silver:Math.round(par*1.25), bronze:Math.round(par*1.6),
-        reward:60+t*35+r*6, rings:[], thermals:[], clouds:[], runwayX:len};
-      var i,x,y;
-      for(i=0;i<rings;i++){
-        x=Math.round(len*(i+1)/(rings+1)+ (rng()*240-120));
-        y=Math.round(190+rng()*290);
-        course.rings.push({x:x,y:y,z:Math.round((rng()*2-1)*72),r:36,hit:false});
+      for(var v=0;v<3;v++){
+        var route=ROUTES[v];
+        var seed=1000+r*137+t*17+v*53, rng=mulberry32(seed);
+        var len=Math.round((5200+r*220+t*650+Math.floor(rng()*400))*route.lenMul); // metres to runway
+        var rings=6+t+Math.floor(rng()*3)+route.ringAdd;    // 6..14 gates
+        var thermals=3+Math.floor(rng()*3)+(t>1?1:0)+route.thermalAdd; // 3..8 columns
+        var wind=(rng()*2-1)*(2+t*2.2)+route.windBias;      // m/s, +tailwind
+        var par=Math.round(len/52)+rings*4;                 // seconds
+        var course={id:r*12+t*3+v, region:r, tier:t, route:v, seed:seed, len:len, wind:wind,
+          name:REGIONS[r].name+" · "+TIERS[t]+" · "+route.name, par:par,
+          gold:par, silver:Math.round(par*1.25), bronze:Math.round(par*1.6),
+          reward:60+t*35+r*6+v*18, rings:[], thermals:[], clouds:[], runwayX:len};
+        var i,x,y;
+        for(i=0;i<rings;i++){
+          x=Math.round(len*(i+1)/(rings+1)+ (rng()*240-120));
+          y=Math.round(190+rng()*290+route.yBias);
+          course.rings.push({x:x,y:y,z:Math.round((rng()*2-1)*72*route.zSpread),r:36,hit:false});
+        }
+        course.rings.sort(function(a,b){return a.x-b.x;});
+        for(i=0;i<thermals;i++){
+          x=Math.round(len*(i+0.6)/(thermals+0.4)+(rng()*300-150));
+          course.thermals.push({x:x,z:Math.round((rng()*2-1)*58*route.zSpread),w:150+rng()*90,str:(2.6+rng()*2.2+t*0.25)*route.thermalStrMul});
+        }
+        course.thermals.sort(function(a,b){return a.x-b.x;});
+        var nc=4+Math.floor(rng()*4)+v;
+        for(i=0;i<nc;i++) course.clouds.push({x:Math.round(rng()*len),y:Math.round(440+rng()*150),z:Math.round((rng()*2-1)*130),s:0.8+rng()*0.9,w:170+rng()*140});
+        out.push(course);
       }
-      course.rings.sort(function(a,b){return a.x-b.x;});
-      for(i=0;i<thermals;i++){
-        x=Math.round(len*(i+0.6)/(thermals+0.4)+(rng()*300-150));
-        course.thermals.push({x:x,z:Math.round((rng()*2-1)*58),w:150+rng()*90,str:2.6+rng()*2.2+t*0.25});
-      }
-      course.thermals.sort(function(a,b){return a.x-b.x;});
-      var nc=4+Math.floor(rng()*4);
-      for(i=0;i<nc;i++) course.clouds.push({x:Math.round(rng()*len),y:Math.round(440+rng()*150),z:Math.round((rng()*2-1)*130),s:0.8+rng()*0.9,w:170+rng()*140});
-      out.push(course);
     }
   }
   return out;
@@ -175,24 +205,36 @@ var UPGRADES=[];
       cost:40+t*45+s*8, desc:UPG_SYSTEMS[s].desc});
 })();
 
-// ---------- data: medals (30) ----------
+// ---------- data: medals (60) ----------
 var MEDALS=[
  {id:"first", name:"First Flight", desc:"Finish any course"},
  {id:"rings10", name:"Ring Runner I", desc:"Thread 10 rings in total"},
  {id:"rings50", name:"Ring Runner II", desc:"Thread 50 rings in total"},
  {id:"rings150", name:"Ring Runner III", desc:"Thread 150 rings in total"},
+ {id:"rings400", name:"Ring Runner IV", desc:"Thread 400 rings in total"},
+ {id:"rings800", name:"Ring Runner V", desc:"Thread 800 rings in total"},
  {id:"gold1", name:"Golden Hour", desc:"Earn a gold time"},
  {id:"gold5", name:"Gold Rush", desc:"Earn 5 gold times"},
  {id:"gold12", name:"Midas Wing", desc:"Earn 12 gold times"},
+ {id:"gold30", name:"Sun Tycoon", desc:"Earn 30 gold times"},
+ {id:"gold60", name:"Altitude Banker", desc:"Earn 60 gold times"},
  {id:"allrings", name:"Clean Sweep", desc:"Hit every ring on a course"},
  {id:"feather", name:"Feather Landing", desc:"Land with a 10/10 touchdown"},
+ {id:"feather5", name:"Feather Flock", desc:"Land five 10/10 touchdowns in total"},
+ {id:"land10", name:"Runway Regular", desc:"Make 10 successful landings"},
+ {id:"land40", name:"Runway Master", desc:"Make 40 successful landings"},
  {id:"diver", name:"Dive Master", desc:"Reach 210 km/h in a dive"},
+ {id:"diver2", name:"Terminal Borrower", desc:"Reach 260 km/h in a dive"},
  {id:"rider", name:"Thermal Rider", desc:"Spend 30 s total inside thermals"},
  {id:"rider2", name:"Sky Shepherd", desc:"Spend 120 s total inside thermals"},
+ {id:"rider3", name:"Sun Shepherd", desc:"Spend 300 s total inside thermals"},
+ {id:"rider4", name:"Thermal Baron", desc:"Spend 600 s total inside thermals"},
  {id:"debtfree", name:"Debt Free", desc:"Finish with energy above 300 m"},
+ {id:"debtfree2", name:"Rich in Altitude", desc:"Finish with energy above 420 m"},
  {id:"allplanes", name:"Full Hangar", desc:"Fly all 5 aircraft"},
  {id:"tinkerer", name:"Tinkerer", desc:"Own 6 upgrades"},
  {id:"mastermech", name:"Master Mechanic", desc:"Own 16 upgrades"},
+ {id:"fullupg", name:"Hangar Legend", desc:"Own all 24 upgrades"},
  {id:"region0", name:"Bay Keeper", desc:"Gold in Sunrise Bay"},
  {id:"region1", name:"Gorge Runner", desc:"Gold in Ember Gorge"},
  {id:"region2", name:"Frost Ace", desc:"Gold in Frost Peak"},
@@ -202,16 +244,34 @@ var MEDALS=[
  {id:"region6", name:"Lagoon Leaper", desc:"Gold in Lagoon Hop"},
  {id:"region7", name:"Summit Sovereign", desc:"Gold in Summit Ridge"},
  {id:"region8", name:"Palm Drifter", desc:"Gold in Palm Shoals"},
+ {id:"region9", name:"Fjord Lantern", desc:"Gold in Aurora Fjord"},
+ {id:"region10", name:"Steppe Nomad", desc:"Gold in Saffron Steppe"},
+ {id:"region11", name:"Reef Twilight", desc:"Gold in Twilight Reef"},
  {id:"wild", name:"Storm Borrower", desc:"Finish a Wild-tier course"},
- {id:"calm36", name:"Course Cartographer", desc:"Finish 18 different courses"},
- {id:"all36", name:"Debt Collector", desc:"Finish all 36 courses"},
+ {id:"wild10", name:"Storm Chaser", desc:"Finish 10 different Wild-tier courses"},
+ {id:"alltiers", name:"Four Winds", desc:"Finish a course in every wind tier"},
+ {id:"allroutes", name:"Route Explorer", desc:"Finish a course on every route variant"},
+ {id:"route0gold", name:"Short Hop Hero", desc:"Gold on a Short Hop route"},
+ {id:"route1gold", name:"Grand Tourer", desc:"Gold on a Grand Tour route"},
+ {id:"route2gold", name:"Ladder Climber", desc:"Gold on a Sky Ladder route"},
+ {id:"finish18", name:"Course Cartographer", desc:"Finish 18 different courses"},
+ {id:"finish50", name:"Atlas Wing", desc:"Finish 50 different courses"},
+ {id:"finish100", name:"Hundred Horizons", desc:"Finish 100 different courses"},
+ {id:"finish144", name:"Debt Collector", desc:"Finish all 144 courses"},
  {id:"shadow", name:"Shadow Dancer", desc:"Finish a course after 10 s in cloud shadow"},
- {id:"stall", name:"Stall Survivor", desc:"Recover from a stall and finish"}
+ {id:"shadow2", name:"Eclipse Borrower", desc:"Finish a course after 25 s in cloud shadow"},
+ {id:"stall", name:"Stall Survivor", desc:"Recover from a stall and finish"},
+ {id:"clean3", name:"Triple Sweep", desc:"Hit every ring on 3 different finishes"},
+ {id:"perfecthour", name:"Perfect Hour", desc:"Gold time with every ring hit on the same course"},
+ {id:"gentleledger", name:"Gentle Ledger", desc:"Land with a touchdown score of 8/10 or better"},
+ {id:"longhaul", name:"Long Haul", desc:"Finish a course of 8000 m or more"},
+ {id:"sunfed", name:"Sun Fed", desc:"Finish a course after 20 s inside thermals on that flight"},
+ {id:"twelveregions", name:"Twelve Horizons", desc:"Finish a course in each of the 12 regions"}
 ];
 
 // ---------- save state ----------
 var SAVE_KEY="thermal-debt-v2-save";
-var save={credits:120, owned:{}, medals:{}, best:{}, done:{}, planesFlown:{}, stats:{rings:0, liftTime:0}};
+var save={credits:120, owned:{}, medals:{}, best:{}, done:{}, planesFlown:{}, stats:{rings:0, liftTime:0, landings:0, perfectLandings:0, cleanSweeps:0}};
 try{ var raw=localStorage.getItem(SAVE_KEY); if(raw){ var p=JSON.parse(raw); for(var k in p) save[k]=p[k]; } }catch(e){}
 function persist(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }catch(e){} }
 function upgTier(sysKey){ var n=0; for(var i=0;i<UPGRADES.length;i++){ var u=UPGRADES[i]; if(UPG_SYSTEMS[u.sys].key===sysKey && save.owned[u.sys+"-"+u.tier]) n++; } return n; }
@@ -377,26 +437,57 @@ function finishCourse(landed){
   if(landed){
     save.done[c.id]=1;
     if(!save.best[c.id]||t<save.best[c.id]) save.best[c.id]=t;
+    save.stats.landings=(save.stats.landings||0)+1;
+    if(G.landScore>=10) save.stats.perfectLandings=(save.stats.perfectLandings||0)+1;
+    if(G.ringsHit===c.rings.length) save.stats.cleanSweeps=(save.stats.cleanSweeps||0)+1;
     award("first");
     if(G.ringsHit===c.rings.length) award("allrings");
+    if(save.stats.cleanSweeps>=3) award("clean3");
     if(G.landScore>=10) award("feather");
+    if(save.stats.perfectLandings>=5) award("feather5");
+    if(G.landScore>=8) award("gentleledger");
+    if(save.stats.landings>=10) award("land10");
+    if(save.stats.landings>=40) award("land40");
     if(G.maxSpeed*3.6>=210) award("diver");
+    if(G.maxSpeed*3.6>=260) award("diver2");
     if(energy()>300) award("debtfree");
+    if(energy()>420) award("debtfree2");
     if(c.tier===3) award("wild");
     if(G.shadowTime>=10) award("shadow");
+    if(G.shadowTime>=25) award("shadow2");
     if(G.stalledOnce) award("stall");
-    if(medal==="GOLD"){ award("gold1"); award("region"+c.region); }
-    var golds=0, doneCount=0, i;
-    for(i=0;i<COURSES.length;i++){ if(save.done[i])doneCount++; if(save.best[i]&&save.best[i]<=COURSES[i].gold)golds++; }
+    if(c.len>=8000) award("longhaul");
+    if(G.liftTime>=20) award("sunfed");
+    if(medal==="GOLD"){
+      award("gold1"); award("region"+c.region); award("route"+c.route+"gold");
+      if(G.ringsHit===c.rings.length) award("perfecthour");
+    }
+    var golds=0, doneCount=0, wildDone=0, tiersDone={}, routesDone={}, regionsDone={}, i;
+    for(i=0;i<COURSES.length;i++){
+      if(save.best[i]&&save.best[i]<=COURSES[i].gold) golds++;
+      if(save.done[i]){
+        doneCount++;
+        tiersDone[COURSES[i].tier]=1; routesDone[COURSES[i].route]=1; regionsDone[COURSES[i].region]=1;
+        if(COURSES[i].tier===3) wildDone++;
+      }
+    }
     if(golds>=5)award("gold5"); if(golds>=12)award("gold12");
-    if(doneCount>=18)award("calm36"); if(doneCount>=36)award("all36");
+    if(golds>=30)award("gold30"); if(golds>=60)award("gold60");
+    if(doneCount>=18)award("finish18"); if(doneCount>=50)award("finish50");
+    if(doneCount>=100)award("finish100"); if(doneCount>=144)award("finish144");
+    if(wildDone>=10)award("wild10");
+    if(Object.keys(tiersDone).length>=4)award("alltiers");
+    if(Object.keys(routesDone).length>=3)award("allroutes");
+    if(Object.keys(regionsDone).length>=12)award("twelveregions");
   }
   if(save.stats.rings>=10)award("rings10"); if(save.stats.rings>=50)award("rings50"); if(save.stats.rings>=150)award("rings150");
+  if(save.stats.rings>=400)award("rings400"); if(save.stats.rings>=800)award("rings800");
   save.stats.liftTime=(save.stats.liftTime||0)+G.liftTime;
   if(save.stats.liftTime>=30)award("rider"); if(save.stats.liftTime>=120)award("rider2");
+  if(save.stats.liftTime>=300)award("rider3"); if(save.stats.liftTime>=600)award("rider4");
   if(Object.keys(save.planesFlown).length>=5)award("allplanes");
   var owned=Object.keys(save.owned).length;
-  if(owned>=6)award("tinkerer"); if(owned>=16)award("mastermech");
+  if(owned>=6)award("tinkerer"); if(owned>=16)award("mastermech"); if(owned>=24)award("fullupg");
   persist();
   showResult(landed, medal, credits, t);
 }
@@ -588,16 +679,23 @@ function drawThermalsChase(c){
     var baseH=groundH2(c,t2.x,t2.z);
     var b=proj(t2.x,baseH,t2.z), tp=proj(t2.x,baseH+440,t2.z);
     if(b[0]<-320||b[0]>W+320) continue;
-    var wPx=t2.w*FOCAL/dd*0.55;
+    var wPx=t2.w*FOCAL/dd*0.80;
     var g=ctx.createLinearGradient(b[0]-wPx,0,b[0]+wPx,0);
-    g.addColorStop(0,"rgba(255,190,80,0)"); g.addColorStop(0.5,"rgba(255,214,105,0.52)"); g.addColorStop(1,"rgba(255,190,80,0)");
+    g.addColorStop(0,"rgba(255,190,80,0)"); g.addColorStop(0.5,"rgba(255,222,120,0.74)"); g.addColorStop(1,"rgba(255,190,80,0)");
     ctx.fillStyle=g;
     ctx.beginPath();
     ctx.moveTo(b[0]-wPx*0.55,b[1]); ctx.lineTo(tp[0]-wPx,tp[1]); ctx.lineTo(tp[0]+wPx,tp[1]); ctx.lineTo(b[0]+wPx*0.55,b[1]);
     ctx.closePath(); ctx.fill();
+    // bright core so the column reads even at cover-thumbnail size
+    var cg=ctx.createLinearGradient(b[0]-wPx*0.4,0,b[0]+wPx*0.4,0);
+    cg.addColorStop(0,"rgba(255,244,190,0)"); cg.addColorStop(0.5,"rgba(255,248,205,0.55)"); cg.addColorStop(1,"rgba(255,244,190,0)");
+    ctx.fillStyle=cg;
+    ctx.beginPath();
+    ctx.moveTo(b[0]-wPx*0.22,b[1]); ctx.lineTo(tp[0]-wPx*0.4,tp[1]); ctx.lineTo(tp[0]+wPx*0.4,tp[1]); ctx.lineTo(b[0]+wPx*0.22,b[1]);
+    ctx.closePath(); ctx.fill();
     // sunlit base patch on the terrain: where the sun pays
     var bg=ctx.createRadialGradient(b[0],b[1],3,b[0],b[1],wPx);
-    bg.addColorStop(0,"rgba(255,226,140,0.55)"); bg.addColorStop(1,"rgba(255,226,140,0)");
+    bg.addColorStop(0,"rgba(255,232,150,0.72)"); bg.addColorStop(1,"rgba(255,226,140,0)");
     ctx.fillStyle=bg; ctx.beginPath(); ctx.ellipse(b[0],b[1],wPx,wPx*0.2,0,0,6.29); ctx.fill();
     // rising spiral particles, projected in 3D
     for(var k=0;k<15;k++){
@@ -606,11 +704,11 @@ function drawThermalsChase(c){
       var pz=t2.z+Math.sin(ph*9.4+k)*t2.w*0.30;
       var px=t2.x+Math.cos(ph*7.1+k)*8;
       var pp=proj(px,py,pz);
-      ctx.fillStyle="rgba(255,240,190,"+(0.9-ph*0.5)+")";
-      ctx.beginPath(); ctx.arc(pp[0],pp[1],Math.max(1.1,Math.min(4.2,150/dd)),0,6.29); ctx.fill();
+      ctx.fillStyle="rgba(255,246,200,"+(0.95-ph*0.45)+")";
+      ctx.beginPath(); ctx.arc(pp[0],pp[1],Math.max(1.6,Math.min(6,220/dd)),0,6.29); ctx.fill();
     }
     // rising chevrons
-    ctx.strokeStyle="rgba(255,220,130,0.8)"; ctx.lineWidth=Math.max(2,Math.min(5,600/dd));
+    ctx.strokeStyle="rgba(255,228,145,0.92)"; ctx.lineWidth=Math.max(3,Math.min(7,800/dd));
     for(var m=0;m<3;m++){
       var cy=baseH+((tnow*42+m*150)%410)+14;
       var cp=proj(t2.x,cy,t2.z);
@@ -666,7 +764,7 @@ function drawPlaneRear(){
   ctx.beginPath(); ctx.ellipse(sp[0],sp[1],Math.max(16,Math.min(64,5200/alt)),Math.max(4,Math.min(13,1100/alt)),0,0,6.29); ctx.fill();
   ctx.restore();
   var px=W/2, py=H*0.755 - G.pitch*34;
-  ctx.save(); ctx.translate(px,py); ctx.rotate(G.bank*0.55);
+  ctx.save(); ctx.translate(px,py); ctx.scale(1.38,1.38); ctx.rotate(G.bank*0.55);
   // speed lines streaming past the wingtips in a dive
   if(G.speed>58){ ctx.strokeStyle="rgba(255,255,255,0.55)"; ctx.lineWidth=3;
     for(var i=0;i<4;i++){ var sx2=(i%2?1:-1)*(150+i*16);
@@ -827,6 +925,24 @@ function drawHUD(){
   if(G.msgT>0){ ctx.fillStyle="rgba(16,26,36,0.82)"; ctx.beginPath(); ctx.roundRect(W/2-330,116,660,40,10); ctx.fill();
     ctx.fillStyle="#ffe9a8"; ctx.font="bold 19px Trebuchet MS"; ctx.textAlign="center"; ctx.fillText(G.msg,W/2,143); ctx.textAlign="left"; }
 }
+// Cover banner (demo scene 1 only): the title, the law and the honest
+// content scale, sized to stay readable when the cover is shrunk to 160 px.
+function drawCoverBanner(){
+  var bw=1020, bh=148, bx=W/2-bw/2, by=160;
+  ctx.save();
+  ctx.fillStyle="rgba(12,22,34,0.90)";
+  ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,16); ctx.fill();
+  ctx.strokeStyle="#ffc94e"; ctx.lineWidth=4; ctx.stroke();
+  ctx.textAlign="center";
+  ctx.fillStyle="#ffe9a8"; ctx.font="bold 62px Trebuchet MS";
+  ctx.fillText("THERMAL DEBT",W/2,by+60);
+  ctx.fillStyle="#ffd98a"; ctx.font="bold 20px Trebuchet MS";
+  ctx.fillText("ALTITUDE IS BORROWED — CLIMB ONLY WHERE THE SUN PAYS, DIVE TO BUY SPEED",W/2,by+90);
+  ctx.fillStyle="#ffffff"; ctx.font="bold 32px Trebuchet MS";
+  ctx.fillText("144 COURSES · 5 AIRCRAFT · 24 UPGRADES · 60 MEDALS",W/2,by+128);
+  ctx.textAlign="left";
+  ctx.restore();
+}
 function fmtTime(s){ var m=Math.floor(s/60), ss=Math.floor(s%60); return m+":"+(ss<10?"0":"")+ss; }
 function render(){
   var c=G.course, R=REGIONS[c.region];
@@ -855,6 +971,7 @@ function render(){
   }
   if(G.cockpit) drawCockpit(); else drawPlaneRear();
   if(G.mode==="fly"||G.mode==="pause"||DEMO) drawHUD();
+  if(DEMO===1) drawCoverBanner();
 }
 
 // ---------- menus (DOM) ----------
@@ -865,23 +982,24 @@ function showMenu(tab){
   var el=document.getElementById("menu"); el.className="overlay on";
   var h="<h1>THERMAL DEBT</h1>";
   h+="<p class='law'><b>Altitude is borrowed from the sun.</b> Outside a sun-heated thermal you always sink; inside one, rising air carries you up. Dive to buy speed, climb to spend it. Cloud shadow cools the air and sink grows. Thread every gold ring, then land before the debt comes due.</p>";
-  h+="<div class='row'><span class='credits'>Credits: "+save.credits+"</span><span class='small'>Medals: "+Object.keys(save.medals).length+"/30 · Courses finished: "+Object.keys(save.done).length+"/36</span></div>";
+  h+="<div class='row'><span class='credits'>Credits: "+save.credits+"</span><span class='small'><b>144 courses · 5 aircraft · 24 upgrades · 60 medals</b> · Medals: "+Object.keys(save.medals).length+"/60 · Courses finished: "+Object.keys(save.done).length+"/144</span></div>";
   h+="<div class='tabbar'>";
   var tabs=[["courses","Courses"],["planes","Aircraft"],["hangar","Hangar"],["medals","Medals"],["help","How to fly"]];
   for(var i=0;i<tabs.length;i++) h+="<button class='"+(menuTab===tabs[i][0]?"sel":"")+"' onclick=\"showMenu('"+tabs[i][0]+"')\">"+tabs[i][1]+"</button>";
   h+="<button onclick=\"startCourse(selCourse,selPlane)\">▶ Take off</button></div>";
   if(menuTab==="courses"){
-    h+="<h2>36 courses — 9 regions × 4 wind tiers</h2>";
-    for(var r=0;r<9;r++){
+    h+="<h2>144 courses — 12 regions × 4 wind tiers × 3 routes</h2>";
+    h+="<p class='small'>Every region flies in four winds (Calm, Breeze, Gusting, Wild) on three routes: <b>Short Hop</b> (shorter, tighter), <b>Grand Tour</b> (more rings and thermals) and <b>Sky Ladder</b> (longest, highest ring line, strongest lift). Length, rings, thermals, wind, medal times and reward differ on all 144.</p>";
+    for(var r=0;r<12;r++){
       h+="<div class='small'><b>"+REGIONS[r].name+"</b></div><div class='grid'>";
-      for(var t=0;t<4;t++){ var c=COURSES[r*4+t];
+      for(var t=0;t<4;t++) for(var v=0;v<3;v++){ var c=COURSES[r*12+t*3+v];
         var best=save.best[c.id]?(" · best "+fmtTime(save.best[c.id])):"";
-        h+="<button class='"+(selCourse===c.id?"sel":"")+"' onclick=\"selCourse="+c.id+";showMenu('courses')\">"+TIERS[t]+"<br>"+c.rings.length+" rings · gold "+fmtTime(c.gold)+best+"</button>";
+        h+="<button class='"+(selCourse===c.id?"sel":"")+"' onclick=\"selCourse="+c.id+";showMenu('courses')\">"+TIERS[t]+" · "+ROUTES[v].name+"<br>"+c.rings.length+" rings · gold "+fmtTime(c.gold)+best+"</button>";
       }
       h+="</div>";
     }
     var sc=COURSES[selCourse];
-    h+="<p class='small'>Selected: <b>"+sc.name+"</b> — "+sc.rings.length+" rings, "+sc.thermals.length+" thermals, wind "+sc.wind.toFixed(1)+" m/s, reward "+sc.reward+" credits.</p>";
+    h+="<p class='small'>Selected: <b>"+sc.name+"</b> — "+sc.len+" m, "+sc.rings.length+" rings, "+sc.thermals.length+" thermals, wind "+sc.wind.toFixed(1)+" m/s, reward "+sc.reward+" credits.</p>";
   } else if(menuTab==="planes"){
     h+="<h2>5 aircraft — sink, lift and speed differ for real</h2><div class='row'>";
     for(var p=0;p<5;p++){ var a=AIRCRAFT[p];
@@ -899,7 +1017,7 @@ function showMenu(tab){
       h+="</div>";
     }
   } else if(menuTab==="medals"){
-    h+="<h2>30 medals</h2>";
+    h+="<h2>60 medals</h2>";
     for(var m=0;m<MEDALS.length;m++){ var md=MEDALS[m]; h+="<span class='medal"+(save.medals[md.id]?" got":"")+"' title='"+md.desc+"'>"+md.name+"</span>"; }
     h+="<p class='small'>Hover a medal for its condition. Gold times, ring totals, thermal time and landings all count.</p>";
   } else {
@@ -931,13 +1049,13 @@ function setupDemo(scene){
   if(scene===1){ // cover: chase view, banked climb toward a glowing thermal, ring ahead
     startCourse(0,0);
     var th=G.course.thermals[0];
-    th.w=235;
+    th.w=305;
     G.x=th.x-95; G.z=th.z; G.y=368; G.pitch=0.26; G.bank=0.38; G.speed=36; G.vario=3.4; G.liftNow=th.str;
     G.ringIdx=1; G.ringsHit=1; G.course.rings[0].hit=true; G.course.rings[0].x=G.x-520; G.time=42;
     G.course.rings[1].x=G.x+310; G.course.rings[1].y=G.y+26; G.course.rings[1].z=G.z+10;
     G.camY=G.y; G.msg="LIFT! The sun is paying — spiral to climb"; G.msgT=99;
   } else if(scene===2){ // dive: chase view buying speed toward a low ring in Ember Gorge
-    startCourse(5,3);
+    startCourse(17,3);
     G.x=1500; G.z=24; G.y=438; G.pitch=-0.52; G.bank=-0.24; G.speed=68; G.vario=-9.5;
     G.ringIdx=2; G.ringsHit=2; G.course.rings[0].hit=true; G.course.rings[1].hit=true; G.time=67;
     G.course.rings[2].x=G.x+350; G.course.rings[2].y=G.y-72; G.course.rings[2].z=G.z-28; G.course.rings[1].x=G.x-560;
@@ -950,8 +1068,8 @@ function setupDemo(scene){
     G.ringIdx=c.rings.length; G.ringsHit=c.rings.length;
     for(var i=0;i<c.rings.length;i++) c.rings[i].hit=true;
     G.time=c.gold-12; G.camY=G.y; G.msg="Final approach — gentle sink, low speed"; G.msgT=99;
-  } else { // scene 4: menu over a living chase-view sky
-    startCourse(8,4);
+  } else { // scene 4: menu over a living chase-view sky in Aurora Fjord
+    startCourse(115,4);
     var th4=G.course.thermals[1]||G.course.thermals[0];
     G.x=th4.x-150; G.z=th4.z; G.y=352; G.pitch=0.20; G.bank=0.3; G.speed=33; G.vario=2.8; G.liftNow=th4.str; G.camY=G.y;
     G.mode="menu"; showMenu("courses");
@@ -963,11 +1081,31 @@ function setupDemo(scene){
 function runTests(){
   var lines=[], fails=0;
   function chk(name,ok){ lines.push((ok?"PASS":"FAIL")+" "+name); if(!ok)fails++; }
-  chk("36 courses", COURSES.length===36);
+  chk("144 courses", COURSES.length===144);
   chk("5 aircraft", AIRCRAFT.length===5);
   chk("24 upgrades", UPGRADES.length===24);
-  chk("30 medals", MEDALS.length===30);
-  chk("9 regions", REGIONS.length===9);
+  chk("60 medals", MEDALS.length===60);
+  chk("12 regions", REGIONS.length===12);
+  chk("4 wind tiers", TIERS.length===4);
+  chk("3 route variants", ROUTES.length===3);
+  var namesSeen={}, seedsSeen={}, dupName=false, dupSeed=false, ci2;
+  for(ci2=0;ci2<COURSES.length;ci2++){
+    if(namesSeen[COURSES[ci2].name]) dupName=true; namesSeen[COURSES[ci2].name]=1;
+    if(seedsSeen[COURSES[ci2].seed]) dupSeed=true; seedsSeen[COURSES[ci2].seed]=1;
+  }
+  chk("144 unique course names", !dupName);
+  chk("144 unique course seeds", !dupSeed);
+  var medalIds={}, dupMedal=false;
+  for(ci2=0;ci2<MEDALS.length;ci2++){ if(medalIds[MEDALS[ci2].id]) dupMedal=true; medalIds[MEDALS[ci2].id]=1; }
+  chk("60 unique medal ids", !dupMedal);
+  var regionMedals=0;
+  for(ci2=0;ci2<MEDALS.length;ci2++) if(MEDALS[ci2].id.indexOf("region")===0) regionMedals++;
+  chk("12 per-region gold medals", regionMedals===12);
+  var lenByRoute=[0,0,0], ringByRoute=[0,0,0], nByRoute=[0,0,0];
+  for(ci2=0;ci2<COURSES.length;ci2++){ var cc2=COURSES[ci2]; lenByRoute[cc2.route]+=cc2.len; ringByRoute[cc2.route]+=cc2.rings.length; nByRoute[cc2.route]++; }
+  chk("48 courses per route", nByRoute[0]===48&&nByRoute[1]===48&&nByRoute[2]===48);
+  chk("Sky Ladder longer than Short Hop", lenByRoute[2]/nByRoute[2] > lenByRoute[0]/nByRoute[0]+800);
+  chk("Sky Ladder has more rings than Short Hop", ringByRoute[2]/nByRoute[2] > ringByRoute[0]/nByRoute[0]+1);
   var c0=COURSES[0];
   chk("sink outside thermal (the law)", thermalAt(c0,-9999,0)===0 && AIRCRAFT[0].sink>0);
   chk("lift inside thermal", thermalAt(c0,c0.thermals[0].x,c0.thermals[0].z)>1.5);
