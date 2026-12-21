@@ -8,10 +8,10 @@
   html,body{margin:0;padding:0;background:#101820;height:100%;overflow:hidden;font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif}
   #wrap{position:relative;width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 100% at 50% 0%,#1d2c3d 0%,#0c141d 70%)}
   canvas{display:block;border-radius:10px;box-shadow:0 18px 60px rgba(0,0,0,.55)}
-  .overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,18,26,.55);z-index:5}
+  .overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:flex-start;background:linear-gradient(90deg,rgba(10,18,26,.42) 0%,rgba(10,18,26,.10) 55%,rgba(10,18,26,0) 78%);z-index:5}
   .overlay.on{display:flex}
-  .panel{background:linear-gradient(180deg,#fdf6e3,#f7e8c3);border:3px solid #7a4a1f;border-radius:16px;box-shadow:0 14px 44px rgba(0,0,0,.5);padding:20px 24px;max-width:1120px;width:min(94vw,1120px);max-height:92vh;overflow:auto;color:#3a2a12}
-  .panel h1{margin:0 0 2px;font-size:40px;letter-spacing:1px;color:#8a3b12;text-shadow:0 2px 0 #ffe9b0}
+  .panel{background:linear-gradient(180deg,rgba(253,246,227,.97),rgba(247,232,195,.95));border:3px solid #7a4a1f;border-radius:16px;box-shadow:0 14px 44px rgba(0,0,0,.5);padding:18px 20px;margin-left:18px;max-width:640px;width:min(50vw,640px);max-height:94vh;overflow:auto;color:#3a2a12}
+  .panel h1{margin:0 0 2px;font-size:34px;letter-spacing:1px;color:#8a3b12;text-shadow:0 2px 0 #ffe9b0}
   .panel h2{margin:14px 0 6px;font-size:20px;color:#8a3b12}
   .law{font-size:16px;line-height:1.45;margin:6px 0 10px}
   .law b{color:#b3540e}
@@ -20,8 +20,8 @@
   button:hover{filter:brightness(1.06)}
   button:disabled{opacity:.45;cursor:default}
   button.sel{background:linear-gradient(180deg,#9fe08a,#5cb84a);color:#12350a}
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}
-  .grid button{font-size:13px;padding:8px 6px;line-height:1.3}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:6px 0}
+  .grid button{font-size:12px;padding:7px 5px;line-height:1.3}
   .card{border:2px solid #b98a4a;border-radius:12px;background:#fff8e6;padding:10px 12px;flex:1 1 180px}
   .card b{font-size:16px}
   .small{font-size:13px;line-height:1.4}
@@ -117,18 +117,18 @@ function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a
 
 // ---------- data: regions (12) ----------
 var REGIONS=[
- {name:"Sunrise Bay", sky:["#2e6fb7","#7db8e8","#ffe3a8"], sun:"#fff3b0", far:"#5b84a8", mid:"#4e7d5a", ground:["#7fae4e","#4e7d33"], hillAmp:26, base:120},
- {name:"Ember Gorge", sky:["#5a3d99","#c96f4a","#ffd9a0"], sun:"#ffe9a8", far:"#7a5a72", mid:"#8a5a3a", ground:["#b07a44","#7d4e26"], hillAmp:44, base:150},
- {name:"Frost Peak", sky:["#3a6ea8","#a8cdea","#eaf6ff"], sun:"#ffffff", far:"#8fb3cc", mid:"#6f96ad", ground:["#cfe4ee","#8fb3c4"], hillAmp:58, base:180},
- {name:"Dune Sea", sky:["#2f7fc4","#8ec9e8","#ffedb8"], sun:"#fff3b0", far:"#c2a06a", mid:"#c99a54", ground:["#e8c47a","#bd8f42"], hillAmp:20, base:100},
- {name:"Coral Chain", sky:["#1f7fa8","#6fc3d8","#d8f6e8"], sun:"#fff8c8", far:"#4e8fa8", mid:"#3f8a6a", ground:["#6fae5e","#3f7d4a"], hillAmp:16, base:90},
- {name:"Red Mesa", sky:["#4a4a9e","#c47a5a","#ffc98a"], sun:"#ffe0a0", far:"#8a5a5e", mid:"#9e5a3a", ground:["#c47a4a","#8a4a26"], hillAmp:38, base:160},
- {name:"Lagoon Hop", sky:["#2a8ab0","#7fd0d0","#eaffd8"], sun:"#fff8c8", far:"#5aa0a8", mid:"#4e9a6a", ground:["#7ab86a","#478a4e"], hillAmp:14, base:85},
- {name:"Summit Ridge", sky:["#33548e","#8ab0d8","#ffe8c0"], sun:"#ffffff", far:"#7a94b8", mid:"#5a7d6a", ground:["#8aa86a","#5a7d42"], hillAmp:66, base:200},
- {name:"Palm Shoals", sky:["#2f8fc4","#8ed0e8","#fff0b8"], sun:"#fff3b0", far:"#6aa88a", mid:"#5a9a5e", ground:["#8aba5e","#5a8a3a"], hillAmp:12, base:80},
- {name:"Aurora Fjord", sky:["#274b7a","#7fb8a8","#d8ffe9"], sun:"#eafff2", far:"#5e8a9e", mid:"#4e7d6e", ground:["#9ec4b0","#5e8a72"], hillAmp:52, base:170},
- {name:"Saffron Steppe", sky:["#3a7ab8","#c9b06a","#ffe9b0"], sun:"#fff0a0", far:"#b89a62", mid:"#a8863e", ground:["#d8b85e","#a88634"], hillAmp:10, base:95},
- {name:"Twilight Reef", sky:["#3d3a7e","#8a6ab8","#ffb8c9"], sun:"#ffd9e0", far:"#6a5e8e", mid:"#4e6e7d", ground:["#5e9a8a","#38685a"], hillAmp:18, base:88}
+ {name:"Sunrise Bay", sky:["#1c5da8","#4f9ede","#ffd98a"], sun:"#fff3b0", far:"#3d6d94", mid:"#2f6b46", ground:["#5da33a","#2c5c22"], water:"#1f7fc4", rock:"#7a6a52", hillAmp:26, base:120},
+ {name:"Ember Gorge", sky:["#47257e","#c4532e","#ffb066"], sun:"#ffe9a8", far:"#5e3d5e", mid:"#7a3f22", ground:["#a35c2c","#5e2f14"], water:"#2a6ea8", rock:"#6e3a24", hillAmp:44, base:150},
+ {name:"Frost Peak", sky:["#245f9e","#7ab5e0","#d8efff"], sun:"#ffffff", far:"#5e8ab0", mid:"#3f708c", ground:["#b8d4e2","#5e8aa2"], water:"#2a7ab8", rock:"#8aa2b0", hillAmp:58, base:180},
+ {name:"Dune Sea", sky:["#1c6cb4","#63b4e4","#ffe49a"], sun:"#fff3b0", far:"#a8823e", mid:"#b07f34", ground:["#dfb45e","#9e6f28"], water:"#1f8ac4", rock:"#a87c3a", hillAmp:20, base:100},
+ {name:"Coral Chain", sky:["#0f6f9e","#3fb0c8","#b8f0d0"], sun:"#fff8c8", far:"#2f748e", mid:"#26704e", ground:["#4a9a4e","#24663a"], water:"#1298b8", rock:"#6a7a5a", hillAmp:16, base:90},
+ {name:"Red Mesa", sky:["#37307e","#b85a34","#ffa86a"], sun:"#ffe0a0", far:"#6e3d44", mid:"#7e3f22", ground:["#ad5c30","#662c14"], water:"#2a6ea8", rock:"#7a3a22", hillAmp:38, base:160},
+ {name:"Lagoon Hop", sky:["#14789e","#4ec2c2","#d0ffb8"], sun:"#fff8c8", far:"#36808a", mid:"#2c7d52", ground:["#57a04e","#2c6b34"], water:"#12a8b8", rock:"#6a7a52", hillAmp:14, base:85},
+ {name:"Summit Ridge", sky:["#20457e","#6a9fd2","#ffd9a0"], sun:"#ffffff", far:"#51749e", mid:"#3a624e", ground:["#6a924e","#37582c"], water:"#2a74b4", rock:"#7d7a6e", hillAmp:66, base:200},
+ {name:"Palm Shoals", sky:["#1a7ab4","#5fc0e4","#ffe89a"], sun:"#fff3b0", far:"#42876a", mid:"#387d46", ground:["#69a844","#386c28"], water:"#1598c8", rock:"#7a7a52", hillAmp:12, base:80},
+ {name:"Aurora Fjord", sky:["#173d6e","#57a894","#b8ffe0"], sun:"#eafff2", far:"#3d6d80", mid:"#2f624f", ground:["#77a88a","#36604e"], water:"#1a7fa8", rock:"#6e7d72", hillAmp:52, base:170},
+ {name:"Saffron Steppe", sky:["#245fa8","#b89a4e","#ffd98a"], sun:"#fff0a0", far:"#967a3e", mid:"#87662a", ground:["#c2a244","#7d5c1e"], water:"#2a7ab4", rock:"#96783a", hillAmp:10, base:95},
+ {name:"Twilight Reef", sky:["#2c2770","#75549e","#ff9db0"], sun:"#ffd9e0", far:"#4a4272", mid:"#33505e", ground:["#3f7d6e","#224a42"], water:"#22749e", rock:"#5a5468", hillAmp:18, base:88}
 ];
 var TIERS=["Calm","Breeze","Gusting","Wild"];
 // Route variants: each row reshapes every region x tier course it touches.
@@ -553,8 +553,8 @@ function shade(hex,amt){
 }
 function drawTerrain(c){
   var R=REGIONS[c.region];
-  var rows=[920,640,450,315,220,158,110,76,50,31,17,7];
-  var NZ=25, grid=[], ri, zi;
+  var rows=[920,700,530,400,300,225,168,124,90,64,44,28,16,7];
+  var NZ=33, grid=[], ri, zi;
   for(ri=0;ri<rows.length;ri++){
     var d=rows[ri], x=G.x+d, zMax=70+d*0.62, row=[];
     for(zi=0;zi<NZ;zi++){
@@ -564,19 +564,43 @@ function drawTerrain(c){
     }
     grid.push(row);
   }
-  // painted facets, far to near: sun-facing slopes warm, lee slopes shaded
+  // High-contrast facets, far to near. Sun-facing slopes burn warm, lee
+  // slopes fall into deep shadow, high ground turns rocky, valley floors
+  // flood blue, and a winding river + dirt road carve scale into the land.
+  var waterLevel=R.base-R.hillAmp*0.85;
+  var peakLevel=R.base+R.hillAmp*1.02;
   for(var r2=0;r2<grid.length-1;r2++){
     for(var z2=0;z2<NZ-1;z2++){
       var a=grid[r2][z2], b=grid[r2][z2+1], cc=grid[r2+1][z2+1], dd=grid[r2+1][z2];
       var slopeZ=(b.h-a.h)/Math.max(1,(b.z-a.z));
       var slopeX=(dd.h-a.h)/Math.max(1,(dd.x-a.x));
-      var light=Math.max(0,Math.min(1, 0.52 + slopeZ*1.2 - slopeX*0.55));
-      var base=light>0.5? mix(R.ground[0],"#ffedb0",(light-0.5)*0.78) : mix(R.ground[1],R.ground[0],light*1.7);
-      var fog=Math.min(0.42, rows[r2]/1750);
-      ctx.fillStyle=mix(base,R.sky[2],fog);
+      var hAvg=(a.h+b.h+cc.h+dd.h)/4, zAvg=(a.z+b.z)/2, xAvg=(a.x+dd.x)/2;
+      // deterministic per-facet jitter breaks big slopes into patchwork
+      var jit=(mulberry32(((xAvg*3+zAvg*7+c.seed)|0))()-0.5)*0.16;
+      var light=Math.max(0,Math.min(1, 0.50 + slopeZ*1.9 - slopeX*0.85 + jit));
+      var riverZ=Math.sin(xAvg*0.00135+c.seed)*130;
+      var roadZ=Math.sin(xAvg*0.00085+c.seed*2.7)*95+55;
+      var base;
+      if(hAvg<waterLevel || Math.abs(zAvg-riverZ)<10){
+        base=mix(R.water,"#bfeaff",0.18+light*0.4);
+        if(Math.abs(zAvg-riverZ)<4) base=mix(base,"#eaffff",0.35);
+      } else if(hAvg>peakLevel){
+        base=light>0.55? mix(R.rock,"#f4f8ff",(light-0.55)*1.1) : shade(R.rock,-42);
+      } else if(Math.abs(zAvg-roadZ)<6 && hAvg>waterLevel+6){
+        base=light>0.5? "#c9a86a" : "#8a6c3c";
+      } else if(light>0.58){
+        base=mix(R.ground[0],"#ffe98a",(light-0.58)*1.15);
+      } else if(light<0.34){
+        base=mix(R.ground[1],"#12240f",(0.34-light)*1.5);
+      } else {
+        base=mix(R.ground[1],R.ground[0],(light-0.34)/0.24);
+      }
+      var fog=Math.min(0.20, rows[r2]/3200);
+      ctx.fillStyle=mix(base,R.sky[1],fog);
       ctx.beginPath();
       ctx.moveTo(a.p[0],a.p[1]); ctx.lineTo(b.p[0],b.p[1]); ctx.lineTo(cc.p[0],cc.p[1]); ctx.lineTo(dd.p[0],dd.p[1]);
       ctx.closePath(); ctx.fill();
+      ctx.strokeStyle="rgba(10,24,10,0.10)"; ctx.lineWidth=1; ctx.stroke();
     }
   }
   // cloud shadows lying on the terrain (they are real: sink tax)
@@ -592,30 +616,51 @@ function drawTerrain(c){
   drawTreesChase(c);
 }
 function drawTreesChase(c){
-  // billboard trees on the hills, far to near, for scale and speed sense
+  // Dense billboard forest: clusters of pines and round trees with cast
+  // shadows, far to near, so the ground rushes with real scale.
   var trees=[];
-  var start=Math.floor(G.x/90)*90;
-  for(var wx=start; wx<G.x+680; wx+=90){
-    var r=mulberry32(wx*7+c.seed)();
-    if(r<0.42) continue;
-    var z=(mulberry32(wx*11+c.seed)()*2-1)*200;
-    if(wx>c.runwayX-120 && wx<c.runwayX+420 && Math.abs(z)<70) continue;
-    var d=wx-G.x; if(d<22||d>660) continue;
-    trees.push({x:wx,z:z,d:d,s:0.75+r*0.6});
+  var start=Math.floor(G.x/38)*38;
+  var R=REGIONS[c.region], waterLevel=R.base-R.hillAmp*0.85;
+  for(var wx=start; wx<G.x+700; wx+=38){
+    var rng=mulberry32(wx*7+c.seed);
+    if(rng()<0.30) continue;
+    var clusterN=2+Math.floor(rng()*4);
+    var cz=(rng()*2-1)*230;
+    for(var k=0;k<clusterN;k++){
+      var tx=wx+(rng()*36-18), tz=cz+(rng()*44-22);
+      if(tx>c.runwayX-140 && tx<c.runwayX+440 && Math.abs(tz)<78) continue;
+      var d=tx-G.x; if(d<20||d>680) continue;
+      var th=groundH2(c,tx,tz);
+      if(th<waterLevel+3) continue; // no trees standing in the lakes
+      trees.push({x:tx,z:tz,d:d,h:th,s:0.7+rng()*0.75,pine:rng()<0.55});
+    }
   }
   trees.sort(function(a,b){return b.d-a.d;});
   for(var i=0;i<trees.length;i++){
-    var t=trees[i], bp=proj(t.x, groundH2(c,t.x,t.z), t.z);
-    var hPx=Math.min(120,17*t.s*FOCAL/t.d), rPx=Math.min(46,8.5*t.s*FOCAL/t.d);
-    if(bp[0]<-60||bp[0]>W+60) continue;
-    ctx.strokeStyle="#5a3a1a"; ctx.lineWidth=Math.max(1,rPx*0.22);
-    ctx.beginPath(); ctx.moveTo(bp[0],bp[1]); ctx.lineTo(bp[0],bp[1]-hPx*0.55); ctx.stroke();
-    ctx.fillStyle="#2f6a33";
-    ctx.beginPath(); ctx.arc(bp[0],bp[1]-hPx*0.82,rPx,0,6.29); ctx.fill();
-    ctx.fillStyle="#3f8a44";
-    ctx.beginPath(); ctx.arc(bp[0]-rPx*0.4,bp[1]-hPx*0.66,rPx*0.62,0,6.29); ctx.fill();
-    ctx.fillStyle="rgba(255,233,168,0.35)";
-    ctx.beginPath(); ctx.arc(bp[0]+rPx*0.35,bp[1]-hPx*0.95,rPx*0.45,0,6.29); ctx.fill();
+    var t=trees[i], bp=proj(t.x, t.h, t.z);
+    var hPx=Math.min(130,19*t.s*FOCAL/t.d), rPx=Math.min(50,9.5*t.s*FOCAL/t.d);
+    if(bp[0]<-70||bp[0]>W+70||bp[1]<-40||bp[1]>H+60) continue;
+    ctx.fillStyle="rgba(10,26,12,0.30)";
+    ctx.beginPath(); ctx.ellipse(bp[0]+rPx*0.5,bp[1]+2,rPx*0.95,rPx*0.24,0,0,6.29); ctx.fill();
+    ctx.strokeStyle="#4a2c10"; ctx.lineWidth=Math.max(1,rPx*0.24);
+    ctx.beginPath(); ctx.moveTo(bp[0],bp[1]); ctx.lineTo(bp[0],bp[1]-hPx*0.5); ctx.stroke();
+    if(t.pine){
+      ctx.fillStyle="#17452a";
+      ctx.beginPath(); ctx.moveTo(bp[0],bp[1]-hPx); ctx.lineTo(bp[0]+rPx*0.85,bp[1]-hPx*0.42); ctx.lineTo(bp[0]-rPx*0.85,bp[1]-hPx*0.42); ctx.closePath(); ctx.fill();
+      ctx.fillStyle="#22663a";
+      ctx.beginPath(); ctx.moveTo(bp[0],bp[1]-hPx); ctx.lineTo(bp[0]+rPx*0.85,bp[1]-hPx*0.42); ctx.lineTo(bp[0],bp[1]-hPx*0.42); ctx.closePath(); ctx.fill();
+      ctx.fillStyle="#2f8a4c";
+      ctx.beginPath(); ctx.moveTo(bp[0],bp[1]-hPx*0.78); ctx.lineTo(bp[0]+rPx*0.55,bp[1]-hPx*0.36); ctx.lineTo(bp[0]-rPx*0.55,bp[1]-hPx*0.36); ctx.closePath(); ctx.fill();
+    } else {
+      ctx.fillStyle="#1d5c2e";
+      ctx.beginPath(); ctx.arc(bp[0],bp[1]-hPx*0.82,rPx,0,6.29); ctx.fill();
+      ctx.fillStyle="#2f7d3c";
+      ctx.beginPath(); ctx.arc(bp[0]-rPx*0.42,bp[1]-hPx*0.64,rPx*0.62,0,6.29); ctx.fill();
+      ctx.fillStyle="#57a84e";
+      ctx.beginPath(); ctx.arc(bp[0]+rPx*0.34,bp[1]-hPx*0.97,rPx*0.46,0,6.29); ctx.fill();
+      ctx.fillStyle="rgba(255,240,170,0.5)";
+      ctx.beginPath(); ctx.arc(bp[0]+rPx*0.42,bp[1]-hPx*1.02,rPx*0.2,0,6.29); ctx.fill();
+    }
   }
 }
 function mix(a,b,t){
@@ -640,7 +685,31 @@ function drawRunwayChase(c){
     var d1=proj(x,base+0.4,-2.4), d2=proj(x+17,base+0.4,-2.4), d3=proj(x+17,base+0.4,2.4), d4=proj(x,base+0.4,2.4);
     ctx.beginPath(); ctx.moveTo(d1[0],d1[1]); ctx.lineTo(d2[0],d2[1]); ctx.lineTo(d3[0],d3[1]); ctx.lineTo(d4[0],d4[1]); ctx.closePath(); ctx.fill();
   }
-  // threshold bars + windsock
+  // threshold piano keys + edge lights + PAPI glidepath lights
+  ctx.fillStyle="#ffffff";
+  for(var pz=-22;pz<=22;pz+=7.4){
+    var k1=proj(rx-24,base+0.4,pz), k2=proj(rx-8,base+0.4,pz), k3=proj(rx-8,base+0.4,pz+4.4), k4=proj(rx-24,base+0.4,pz+4.4);
+    ctx.beginPath(); ctx.moveTo(k1[0],k1[1]); ctx.lineTo(k2[0],k2[1]); ctx.lineTo(k3[0],k3[1]); ctx.lineTo(k4[0],k4[1]); ctx.closePath(); ctx.fill();
+  }
+  for(var lx=rx-20;lx<rx+320;lx+=42){
+    var e1=proj(lx,base+1.2,-31), e2=proj(lx,base+1.2,31);
+    ctx.fillStyle="#ffe98a";
+    ctx.beginPath(); ctx.arc(e1[0],e1[1],3,0,6.29); ctx.fill();
+    ctx.beginPath(); ctx.arc(e2[0],e2[1],3,0,6.29); ctx.fill();
+  }
+  for(var ax=rx-190;ax<rx-30;ax+=32){
+    var ap=proj(ax,base+1.4,0);
+    ctx.fillStyle="#ffffff"; ctx.beginPath(); ctx.arc(ap[0],ap[1],3.4,0,6.29); ctx.fill();
+    ctx.strokeStyle="rgba(255,255,255,0.35)"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(ap[0],ap[1],7,0,6.29); ctx.stroke();
+  }
+  var papiCols=["#ffffff","#ffffff","#ff4a3a","#ff4a3a"];
+  for(var pi2=0;pi2<4;pi2++){
+    var pp2=proj(rx+22,base+2.2,-40-pi2*5);
+    ctx.fillStyle=papiCols[pi2]; ctx.beginPath(); ctx.arc(pp2[0],pp2[1],4,0,6.29); ctx.fill();
+    ctx.strokeStyle="rgba(0,0,0,0.4)"; ctx.lineWidth=1; ctx.stroke();
+  }
+  // threshold bar + windsock
   var t1=proj(rx-26,base+0.4,-26), t2=proj(rx-26,base+0.4,26);
   ctx.strokeStyle="#ffffff"; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(t1[0],t1[1]); ctx.lineTo(t2[0],t2[1]); ctx.stroke();
   var wp=proj(rx+6,base,40), wt=proj(rx+6,base+22,40);
@@ -651,25 +720,53 @@ function drawRunwayChase(c){
   if(dNear>0&&dNear<520){ ctx.fillStyle="#fff"; ctx.font="bold 17px Trebuchet MS"; ctx.textAlign="center"; ctx.fillText("LAND HERE", t1[0], t1[1]-12); ctx.textAlign="left"; }
 }
 function drawCloudsChase(c){
+  // Layered cumulus: shaded blue-grey bellies, bright sunlit crowns, and a
+  // hard flat base — the shadow they cast on the terrain is a real sink tax.
   var list=[];
   for(var i=0;i<c.clouds.length;i++){ var cl=c.clouds[i], d=cl.x-G.x; if(d>14&&d<940) list.push({cl:cl,d:d}); }
   list.sort(function(a,b){return b.d-a.d;});
   for(var k=0;k<list.length;k++){
     var item=list[k], cl2=item.cl, p=proj(cl2.x,cl2.y,cl2.z);
-    if(p[0]<-340||p[0]>W+340) continue;
+    if(p[0]<-380||p[0]>W+380) continue;
     var s=FOCAL/item.d*cl2.s;
-    var puffs=[[0,0,30],[24,4,21],[-25,5,20],[10,-8,17],[-9,-6,15]];
-    ctx.save(); ctx.globalAlpha=0.94;
+    var puffs=[[0,2,34],[30,7,24],[-31,8,23],[13,-10,20],[-12,-8,17],[44,11,15],[-46,12,14]];
+    ctx.save();
+    // belly shadow layer first
+    ctx.fillStyle="rgba(88,110,138,0.55)";
+    ctx.beginPath(); ctx.ellipse(p[0],p[1]+13*s,58*s,13*s,0,0,6.29); ctx.fill();
     for(var j=0;j<puffs.length;j++){
       var px=p[0]+puffs[j][0]*s, py=p[1]+puffs[j][1]*s, pr=puffs[j][2]*s;
-      var g=ctx.createRadialGradient(px-pr*0.3,py-pr*0.4,3,px,py,pr);
-      g.addColorStop(0,"rgba(255,255,255,0.98)"); g.addColorStop(0.75,"rgba(240,246,252,0.9)"); g.addColorStop(1,"rgba(220,232,244,0)");
+      var g=ctx.createRadialGradient(px-pr*0.32,py-pr*0.45,3,px,py,pr);
+      g.addColorStop(0,"rgba(255,255,255,1)"); g.addColorStop(0.55,"rgba(244,249,255,0.96)");
+      g.addColorStop(0.85,"rgba(196,214,232,0.85)"); g.addColorStop(1,"rgba(176,198,220,0)");
       ctx.fillStyle=g; ctx.beginPath(); ctx.arc(px,py,pr,0,6.29); ctx.fill();
     }
+    ctx.fillStyle="rgba(120,144,172,0.35)";
+    ctx.beginPath(); ctx.ellipse(p[0],p[1]+11*s,50*s,8*s,0,0,6.29); ctx.fill();
     ctx.restore();
   }
 }
+function drawSkyClouds(c){
+  // Distant parallax cloud bands high in the sky, drifting against bank.
+  ctx.save();
+  for(var i=0;i<7;i++){
+    var rng=mulberry32(c.seed+i*31);
+    var cx=((rng()*1600 - G.x*0.06*(1+i*0.2) - G.z*1.4)%(W+420)+(W+420))%(W+420)-210;
+    var cy=44+rng()*110, sc=0.7+rng()*1.1;
+    ctx.globalAlpha=0.32+rng()*0.2;
+    for(var j=0;j<4;j++){
+      var px=cx+(j-1.5)*40*sc, py=cy+((j%2)?4:-2)*sc, pr=(24-j*3)*sc;
+      var g=ctx.createRadialGradient(px-pr*0.3,py-pr*0.4,2,px,py,pr*1.5);
+      g.addColorStop(0,"rgba(255,255,255,0.9)"); g.addColorStop(1,"rgba(230,242,252,0)");
+      ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(px,py,pr*1.5,pr*0.62,0,0,6.29); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
 function drawThermalsChase(c){
+  // A thermal is an EVENT, not a wash: a tight golden pillar with two
+  // helical ribbons spiralling up it, glowing motes riding the helix,
+  // chevrons climbing the core, and birds circling inside the lift.
   var tnow=G.t;
   var list=[];
   for(var i=0;i<c.thermals.length;i++){ var th=c.thermals[i], d=th.x-G.x; if(d>3&&d<880) list.push({th:th,d:d,idx:i}); }
@@ -677,44 +774,90 @@ function drawThermalsChase(c){
   for(var n=0;n<list.length;n++){
     var item=list[n], t2=item.th, dd=item.d;
     var baseH=groundH2(c,t2.x,t2.z);
-    var b=proj(t2.x,baseH,t2.z), tp=proj(t2.x,baseH+440,t2.z);
+    var topH=baseH+460;
+    var b=proj(t2.x,baseH,t2.z), tp=proj(t2.x,topH,t2.z);
     if(b[0]<-320||b[0]>W+320) continue;
-    var wPx=t2.w*FOCAL/dd*0.80;
+    var active=(Math.abs(t2.x-G.x)<t2.w*0.9 && Math.abs(t2.z-G.z)<t2.w*0.75 && G.liftNow>0.4);
+    var wPx=Math.min(155, t2.w*FOCAL/dd*0.42);
+    // pillar body: saturated amber edges, bright core, hard silhouette
     var g=ctx.createLinearGradient(b[0]-wPx,0,b[0]+wPx,0);
-    g.addColorStop(0,"rgba(255,190,80,0)"); g.addColorStop(0.5,"rgba(255,222,120,0.74)"); g.addColorStop(1,"rgba(255,190,80,0)");
+    g.addColorStop(0,"rgba(255,150,30,0)");
+    g.addColorStop(0.18,"rgba(255,170,40,"+(active?0.62:0.46)+")");
+    g.addColorStop(0.5,"rgba(255,226,130,"+(active?0.78:0.60)+")");
+    g.addColorStop(0.82,"rgba(255,170,40,"+(active?0.62:0.46)+")");
+    g.addColorStop(1,"rgba(255,150,30,0)");
     ctx.fillStyle=g;
     ctx.beginPath();
-    ctx.moveTo(b[0]-wPx*0.55,b[1]); ctx.lineTo(tp[0]-wPx,tp[1]); ctx.lineTo(tp[0]+wPx,tp[1]); ctx.lineTo(b[0]+wPx*0.55,b[1]);
+    ctx.moveTo(b[0]-wPx*0.62,b[1]); ctx.lineTo(tp[0]-wPx,tp[1]); ctx.lineTo(tp[0]+wPx,tp[1]); ctx.lineTo(b[0]+wPx*0.62,b[1]);
     ctx.closePath(); ctx.fill();
-    // bright core so the column reads even at cover-thumbnail size
-    var cg=ctx.createLinearGradient(b[0]-wPx*0.4,0,b[0]+wPx*0.4,0);
-    cg.addColorStop(0,"rgba(255,244,190,0)"); cg.addColorStop(0.5,"rgba(255,248,205,0.55)"); cg.addColorStop(1,"rgba(255,244,190,0)");
-    ctx.fillStyle=cg;
-    ctx.beginPath();
-    ctx.moveTo(b[0]-wPx*0.22,b[1]); ctx.lineTo(tp[0]-wPx*0.4,tp[1]); ctx.lineTo(tp[0]+wPx*0.4,tp[1]); ctx.lineTo(b[0]+wPx*0.22,b[1]);
-    ctx.closePath(); ctx.fill();
-    // sunlit base patch on the terrain: where the sun pays
-    var bg=ctx.createRadialGradient(b[0],b[1],3,b[0],b[1],wPx);
-    bg.addColorStop(0,"rgba(255,232,150,0.72)"); bg.addColorStop(1,"rgba(255,226,140,0)");
-    ctx.fillStyle=bg; ctx.beginPath(); ctx.ellipse(b[0],b[1],wPx,wPx*0.2,0,0,6.29); ctx.fill();
-    // rising spiral particles, projected in 3D
-    for(var k=0;k<15;k++){
-      var ph=((tnow*0.14)+(k/15)+(item.idx*0.37))%1;
-      var py=baseH+ph*430;
-      var pz=t2.z+Math.sin(ph*9.4+k)*t2.w*0.30;
-      var px=t2.x+Math.cos(ph*7.1+k)*8;
-      var pp=proj(px,py,pz);
-      ctx.fillStyle="rgba(255,246,200,"+(0.95-ph*0.45)+")";
-      ctx.beginPath(); ctx.arc(pp[0],pp[1],Math.max(1.6,Math.min(6,220/dd)),0,6.29); ctx.fill();
+    // pillar edge lines so the column keeps a readable silhouette at 160px
+    ctx.strokeStyle="rgba(255,190,70,0.85)"; ctx.lineWidth=Math.max(2,Math.min(5,900/dd));
+    ctx.beginPath(); ctx.moveTo(b[0]-wPx*0.62,b[1]); ctx.lineTo(tp[0]-wPx,tp[1]); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(b[0]+wPx*0.62,b[1]); ctx.lineTo(tp[0]+wPx,tp[1]); ctx.stroke();
+    // sunlit base patch + dust ring: exactly where the sun pays
+    var bg=ctx.createRadialGradient(b[0],b[1],3,b[0],b[1],wPx*1.25);
+    bg.addColorStop(0,"rgba(255,236,160,0.85)"); bg.addColorStop(0.6,"rgba(255,210,110,0.4)"); bg.addColorStop(1,"rgba(255,226,140,0)");
+    ctx.fillStyle=bg; ctx.beginPath(); ctx.ellipse(b[0],b[1],wPx*1.25,wPx*0.26,0,0,6.29); ctx.fill();
+    ctx.strokeStyle="rgba(255,220,130,0.7)"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.ellipse(b[0],b[1],wPx*0.8,wPx*0.17,0,0,6.29); ctx.stroke();
+    // twin helical ribbons winding up the pillar, drawn in screen space
+    // around the pillar axis so the spiral always hugs the column
+    for(var rib=0;rib<2;rib++){
+      ctx.strokeStyle=rib===0?"rgba(255,248,210,0.95)":"rgba(255,196,80,0.75)";
+      ctx.lineWidth=Math.max(2,Math.min(5,900/dd));
+      ctx.beginPath();
+      var started=false;
+      for(var s2=0;s2<=60;s2++){
+        var ph2=s2/60;
+        var axX=b[0]+(tp[0]-b[0])*ph2, axY=b[1]+(tp[1]-b[1])*ph2;
+        if(axY<-60||axY>H+60){ started=false; continue; }
+        var off2=Math.sin(ph2*9.4+tnow*2.2+rib*3.14+item.idx*1.7)*wPx*0.72*(0.55+ph2*0.45);
+        if(!started){ ctx.moveTo(axX+off2,axY); started=true; } else ctx.lineTo(axX+off2,axY);
+      }
+      ctx.stroke();
     }
-    // rising chevrons
-    ctx.strokeStyle="rgba(255,228,145,0.92)"; ctx.lineWidth=Math.max(3,Math.min(7,800/dd));
+    // glowing motes riding upward inside the column
+    for(var k=0;k<20;k++){
+      var ph=((tnow*0.16)+(k/20)+(item.idx*0.37))%1;
+      var axX2=b[0]+(tp[0]-b[0])*ph, axY2=b[1]+(tp[1]-b[1])*ph;
+      if(axY2<-30||axY2>H+30) continue;
+      var off3=Math.sin(ph*9.4+tnow*2.2+k*1.31)*wPx*0.55;
+      var mr=Math.max(2,Math.min(6,300/dd));
+      ctx.fillStyle="rgba(255,214,100,"+(0.3+0.4*(1-ph))+")";
+      ctx.beginPath(); ctx.arc(axX2+off3,axY2,mr*1.9,0,6.29); ctx.fill();
+      ctx.fillStyle="rgba(255,252,230,"+(1-ph*0.35)+")";
+      ctx.beginPath(); ctx.arc(axX2+off3,axY2,mr,0,6.29); ctx.fill();
+    }
+    // bold climbing chevrons in the core
+    ctx.strokeStyle="rgba(255,244,190,0.98)"; ctx.lineWidth=Math.max(3,Math.min(8,1200/dd));
     for(var m=0;m<3;m++){
-      var cy=baseH+((tnow*42+m*150)%410)+14;
+      var cy=baseH+((tnow*58+m*155)%420)+18;
       var cp=proj(t2.x,cy,t2.z);
-      var cw=Math.max(6,Math.min(26,1500/dd));
-      ctx.beginPath(); ctx.moveTo(cp[0]-cw,cp[1]); ctx.lineTo(cp[0],cp[1]-cw*0.7); ctx.lineTo(cp[0]+cw,cp[1]); ctx.stroke();
+      var cw=Math.max(7,Math.min(30,2200/dd));
+      ctx.beginPath(); ctx.moveTo(cp[0]-cw,cp[1]); ctx.lineTo(cp[0],cp[1]-cw*0.75); ctx.lineTo(cp[0]+cw,cp[1]); ctx.stroke();
     }
+    // birds circling inside the lift — the oldest thermal marker there is
+    for(var bd=0;bd<3;bd++){
+      var bang=tnow*(0.9+bd*0.22)+bd*2.1+item.idx;
+      var bph=0.3+bd*0.2;
+      var bx2=b[0]+(tp[0]-b[0])*bph+Math.sin(bang)*wPx*0.95;
+      var by2=b[1]+(tp[1]-b[1])*bph+Math.cos(bang)*wPx*0.16+Math.sin(tnow*1.3+bd*2)*6;
+      var bpp=[bx2,by2];
+      var bsc=Math.max(0.5,Math.min(2.2,150/dd));
+      var flap=Math.sin(tnow*8+bd*2.4)*5*bsc;
+      ctx.strokeStyle="rgba(30,40,52,0.92)"; ctx.lineWidth=2.6*bsc;
+      ctx.beginPath();
+      ctx.moveTo(bpp[0]-12*bsc,bpp[1]+flap);
+      ctx.quadraticCurveTo(bpp[0],bpp[1]-4*bsc,bpp[0],bpp[1]);
+      ctx.quadraticCurveTo(bpp[0],bpp[1]-4*bsc,bpp[0]+12*bsc,bpp[1]+flap);
+      ctx.stroke();
+    }
+    // cumulus cap where the rising air condenses
+    var cap=proj(t2.x,topH+16,t2.z);
+    var capR=Math.min(72,wPx*0.8);
+    var cg2=ctx.createRadialGradient(cap[0]-capR*0.3,cap[1]-capR*0.35,3,cap[0],cap[1],capR);
+    cg2.addColorStop(0,"rgba(255,255,255,0.97)"); cg2.addColorStop(0.7,"rgba(244,249,255,0.85)"); cg2.addColorStop(1,"rgba(220,234,248,0)");
+    ctx.fillStyle=cg2; ctx.beginPath(); ctx.arc(cap[0],cap[1],capR,0,6.29); ctx.fill();
   }
 }
 function drawRingsChase(c){
@@ -727,15 +870,33 @@ function drawRingsChase(c){
     if(p[0]<-240||p[0]>W+240||p[1]<-240||p[1]>H+240) continue;
     var next=(item.idx===G.ringIdx);
     var pulse=next?1+Math.sin(G.t*5)*0.06:1;
-    var rPx=Math.max(5,Math.min(230, r2.r*FOCAL/dd*pulse));
+    var rPx=Math.max(5,Math.min(240, r2.r*FOCAL/dd*pulse));
     ctx.save();
     ctx.globalAlpha=r2.hit?0.35:1;
-    if(next){ ctx.fillStyle="rgba(255,217,78,0.14)"; ctx.beginPath(); ctx.arc(p[0],p[1],rPx,0,6.29); ctx.fill(); }
-    ctx.strokeStyle=r2.hit?"#8ad88a":(next?"#ffd94e":"#c9a13a");
-    ctx.lineWidth=Math.max(2,Math.min(15,rPx*0.17));
+    // ring shadow on the terrain below sells its height and depth
+    var shp=proj(r2.x, groundH2(c,r2.x,r2.z)+1, r2.z);
+    ctx.fillStyle="rgba(14,26,18,0.22)";
+    ctx.beginPath(); ctx.ellipse(shp[0],shp[1],rPx*0.85,rPx*0.2,0,0,6.29); ctx.fill();
+    if(next){
+      var halo=ctx.createRadialGradient(p[0],p[1],rPx*0.4,p[0],p[1],rPx*1.55);
+      halo.addColorStop(0,"rgba(255,217,78,0.20)"); halo.addColorStop(1,"rgba(255,217,78,0)");
+      ctx.fillStyle=halo; ctx.beginPath(); ctx.arc(p[0],p[1],rPx*1.55,0,6.29); ctx.fill();
+      ctx.fillStyle="rgba(255,217,78,0.10)"; ctx.beginPath(); ctx.arc(p[0],p[1],rPx,0,6.29); ctx.fill();
+    }
+    // dark under-stroke first: the gold hoop keeps a hard silhouette at 160px
+    ctx.strokeStyle=r2.hit?"rgba(30,80,30,0.8)":"rgba(84,50,4,0.9)";
+    ctx.lineWidth=Math.max(3,Math.min(19,rPx*0.23));
     ctx.beginPath(); ctx.arc(p[0],p[1],rPx,0,6.29); ctx.stroke();
-    ctx.strokeStyle="rgba(255,255,255,0.75)"; ctx.lineWidth=Math.max(1,Math.min(4,rPx*0.05));
-    ctx.beginPath(); ctx.arc(p[0],p[1],rPx,-2.4,-1.2); ctx.stroke();
+    ctx.strokeStyle=r2.hit?"#8ad88a":(next?"#ffd94e":"#e0aa34");
+    ctx.lineWidth=Math.max(2,Math.min(14,rPx*0.16));
+    ctx.beginPath(); ctx.arc(p[0],p[1],rPx,0,6.29); ctx.stroke();
+    ctx.strokeStyle="rgba(255,255,255,0.9)"; ctx.lineWidth=Math.max(1,Math.min(4,rPx*0.05));
+    ctx.beginPath(); ctx.arc(p[0],p[1],rPx,-2.5,-1.1); ctx.stroke();
+    if(next && rPx>26){
+      ctx.fillStyle="#ffd94e";
+      var chY=p[1]-rPx-14-Math.sin(G.t*5)*3;
+      ctx.beginPath(); ctx.moveTo(p[0]-11,chY); ctx.lineTo(p[0]+11,chY); ctx.lineTo(p[0],chY+12); ctx.closePath(); ctx.fill();
+    }
     if(rPx>13){ ctx.fillStyle=r2.hit?"#8ad88a":"#ffe98a"; ctx.font="bold "+Math.min(30,Math.round(rPx*0.55))+"px Trebuchet MS"; ctx.textAlign="center";
       ctx.fillText(String(item.idx+1),p[0],p[1]+rPx*0.2); ctx.textAlign="left"; }
     ctx.restore();
@@ -755,67 +916,189 @@ function drawRingsChase(c){
 }
 function drawPlaneRear(){
   var ac=AIRCRAFT[G.plane];
-  // shadow racing over the terrain below — sells height and speed
+  // Plane-shaped shadow racing over the terrain — height and speed you
+  // can read at a glance, shrinking and fading as altitude is borrowed.
   var gh=groundH2(G.course,G.x,G.z);
-  var sp=proj(G.x+8, gh+1, G.z);
   var alt=Math.max(12,G.y-gh);
-  ctx.save(); ctx.globalAlpha=Math.max(0.10,0.34-alt/1400);
-  ctx.fillStyle="#101c26";
-  ctx.beginPath(); ctx.ellipse(sp[0],sp[1],Math.max(16,Math.min(64,5200/alt)),Math.max(4,Math.min(13,1100/alt)),0,0,6.29); ctx.fill();
+  // shadow falls ahead-left under the high sun, where the chase camera
+  // can actually see it on the terrain below
+  var shD=Math.min(560,200+alt*1.3);
+  var sp=proj(G.x+shD, groundH2(G.course,G.x+shD,G.z-42)+1, G.z-42);
+  var shScale=Math.max(0.45,Math.min(1.7,190/alt));
+  ctx.save(); ctx.globalAlpha=Math.max(0.16,0.52-alt/1100);
+  ctx.translate(sp[0],sp[1]); ctx.rotate(G.bank*0.4); ctx.scale(shScale,shScale*0.32);
+  ctx.fillStyle="#0c1a12";
+  ctx.beginPath(); ctx.moveTo(-95,0); ctx.lineTo(95,0); ctx.lineTo(88,12); ctx.lineTo(-88,12); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0,6,13,34,0,0,6.29); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-34,30); ctx.lineTo(34,30); ctx.lineTo(30,38); ctx.lineTo(-30,38); ctx.closePath(); ctx.fill();
   ctx.restore();
-  var px=W/2, py=H*0.755 - G.pitch*34;
-  ctx.save(); ctx.translate(px,py); ctx.scale(1.38,1.38); ctx.rotate(G.bank*0.55);
-  // speed lines streaming past the wingtips in a dive
-  if(G.speed>58){ ctx.strokeStyle="rgba(255,255,255,0.55)"; ctx.lineWidth=3;
-    for(var i=0;i<4;i++){ var sx2=(i%2?1:-1)*(150+i*16);
-      ctx.beginPath(); ctx.moveTo(sx2,-6+i*4); ctx.lineTo(sx2*1.22,34+i*7); ctx.stroke(); } }
-  // main wing seen from behind: wide, sunlit on top, roundels near the tips
-  var wg=ctx.createLinearGradient(0,-14,0,26);
-  wg.addColorStop(0,shade(ac.color,34)); wg.addColorStop(0.55,ac.color); wg.addColorStop(1,shade(ac.color,-30));
+  // Big chase view from behind-below: tail nearest the camera at the
+  // bottom, fuselage tapering up-forward to a blurred prop disc.
+  var px=(G.mode==="menu"? W*0.72 : W/2), py=H*0.72 - G.pitch*30;
+  ctx.save(); ctx.translate(px,py); ctx.scale(1.55,1.55); ctx.rotate(G.bank*0.52);
+  // foreshortened fuselage: the nose is far ahead, not far above
+  var noseY=-98 + G.pitch*18; // diving drops the nose in frame
+  // radial speed lines in a dive
+  if(G.speed>54){
+    var spF=Math.min(1,(G.speed-54)/34);
+    ctx.strokeStyle="rgba(255,255,255,"+(0.35+spF*0.4)+")"; ctx.lineWidth=2.4;
+    for(var si=0;si<9;si++){
+      var sAng=si/9*6.28+0.3;
+      var r1=215, r2=215+70*spF+((si*37)%26);
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(sAng)*r1,Math.sin(sAng)*r1*0.62-18);
+      ctx.lineTo(Math.cos(sAng)*r2,Math.sin(sAng)*r2*0.62-18);
+      ctx.stroke();
+    }
+  }
+  // lift streaks: when the sun pays, air visibly streams up past the wings
+  if(G.liftNow>0.4){
+    ctx.strokeStyle="rgba(255,240,180,0.85)"; ctx.lineWidth=3;
+    for(var li=0;li<6;li++){
+      var lx=(li-2.5)*62, lph=((G.t*0.9+li*0.23)%1);
+      var ly=92-lph*185;
+      ctx.globalAlpha=1-lph*0.6;
+      ctx.beginPath(); ctx.moveTo(lx,ly); ctx.quadraticCurveTo(lx+6,ly-22,lx,ly-42); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(lx-7,ly-34); ctx.lineTo(lx,ly-46); ctx.lineTo(lx+7,ly-34); ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+  }
+  // --- main wing: strong dihedral, shaded underside, lit leading edge ---
+  var wg=ctx.createLinearGradient(0,-52,0,26);
+  wg.addColorStop(0,shade(ac.color,42)); wg.addColorStop(0.35,shade(ac.color,8));
+  wg.addColorStop(0.75,shade(ac.color,-26)); wg.addColorStop(1,shade(ac.color,-48));
   ctx.fillStyle=wg;
   ctx.beginPath();
-  ctx.moveTo(-196,12); ctx.quadraticCurveTo(-90,-10,0,-8); ctx.quadraticCurveTo(90,-10,196,12);
-  ctx.lineTo(188,26); ctx.quadraticCurveTo(0,10,-188,26); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle="rgba(52,30,6,0.55)"; ctx.lineWidth=2; ctx.stroke();
+  ctx.moveTo(-205,-46);                       // left tip, raised by dihedral
+  ctx.quadraticCurveTo(-110,-26,-26,-16);     // leading edge to root
+  ctx.lineTo(26,-16);
+  ctx.quadraticCurveTo(110,-26,205,-46);      // right tip
+  ctx.lineTo(198,-22);                        // right tip trailing corner
+  ctx.quadraticCurveTo(100,4,24,8);           // trailing edge
+  ctx.lineTo(-24,8);
+  ctx.quadraticCurveTo(-100,4,-198,-22);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle="rgba(40,22,4,0.75)"; ctx.lineWidth=2.4; ctx.stroke();
+  // leading-edge sun highlight
+  ctx.strokeStyle="rgba(255,244,190,0.9)"; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(-200,-44); ctx.quadraticCurveTo(-110,-25,-26,-15);
+  ctx.lineTo(26,-15); ctx.quadraticCurveTo(110,-25,200,-44); ctx.stroke();
+  // aileron + flap hinge lines and panel ticks
+  ctx.strokeStyle="rgba(40,22,4,0.55)"; ctx.lineWidth=1.8;
+  ctx.beginPath(); ctx.moveTo(-196,-28); ctx.quadraticCurveTo(-140,-14,-104,-8); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(196,-28); ctx.quadraticCurveTo(140,-14,104,-8); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-100,-8); ctx.quadraticCurveTo(-62,-3,-28,-1); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(100,-8); ctx.quadraticCurveTo(62,-3,28,-1); ctx.stroke();
+  for(var tick=-3;tick<=3;tick++){
+    if(tick===0) continue;
+    var tx2=tick*52, ty2=-18+Math.abs(tick)*3.4;
+    ctx.beginPath(); ctx.moveTo(tx2,ty2); ctx.lineTo(tx2,ty2+13); ctx.stroke();
+  }
+  // roundels + wingtip stripes + nav lights
   ctx.fillStyle="#fff3b0";
-  ctx.beginPath(); ctx.arc(-128,9,13,0,6.29); ctx.fill();
-  ctx.beginPath(); ctx.arc(128,9,13,0,6.29); ctx.fill();
+  ctx.beginPath(); ctx.arc(-142,-14,13,0,6.29); ctx.fill();
+  ctx.beginPath(); ctx.arc(142,-14,13,0,6.29); ctx.fill();
   ctx.fillStyle="#e8641e";
-  ctx.beginPath(); ctx.arc(-128,9,6.5,0,6.29); ctx.fill();
-  ctx.beginPath(); ctx.arc(128,9,6.5,0,6.29); ctx.fill();
-  ctx.fillStyle=shade(ac.color,-34);
-  ctx.fillRect(-196,10,16,13); ctx.fillRect(180,10,16,13);
-  // fuselage from behind with a lit spine
+  ctx.beginPath(); ctx.arc(-142,-14,6.5,0,6.29); ctx.fill();
+  ctx.beginPath(); ctx.arc(142,-14,6.5,0,6.29); ctx.fill();
+  ctx.fillStyle=shade(ac.color,-52);
+  ctx.beginPath(); ctx.moveTo(-205,-46); ctx.lineTo(-182,-40); ctx.lineTo(-178,-20); ctx.lineTo(-198,-22); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(205,-46); ctx.lineTo(182,-40); ctx.lineTo(178,-20); ctx.lineTo(198,-22); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#ff4a3a"; ctx.beginPath(); ctx.arc(-203,-38,4,0,6.29); ctx.fill();
+  ctx.fillStyle="#3aff7a"; ctx.beginPath(); ctx.arc(203,-38,4,0,6.29); ctx.fill();
+  // --- fuselage: shaded spine tapering from tail (near) to nose (far) ---
   var fg=ctx.createLinearGradient(-30,0,30,0);
-  fg.addColorStop(0,shade(ac.color,-36)); fg.addColorStop(0.5,shade(ac.color,30)); fg.addColorStop(1,shade(ac.color,-36));
+  fg.addColorStop(0,shade(ac.color,-48)); fg.addColorStop(0.32,shade(ac.color,-6));
+  fg.addColorStop(0.52,shade(ac.color,38)); fg.addColorStop(0.72,shade(ac.color,2)); fg.addColorStop(1,shade(ac.color,-48));
   ctx.fillStyle=fg;
   ctx.beginPath();
-  ctx.moveTo(-27,30); ctx.quadraticCurveTo(-32,-30,0,-46); ctx.quadraticCurveTo(32,-30,27,30);
-  ctx.quadraticCurveTo(0,40,-27,30); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle="rgba(52,30,6,0.6)"; ctx.lineWidth=2; ctx.stroke();
-  // canopy hump + pilot
-  ctx.fillStyle="#bfe6f7";
-  ctx.beginPath(); ctx.ellipse(0,-34,16,11,0,0,6.29); ctx.fill();
-  ctx.fillStyle="#7a4a2a"; ctx.beginPath(); ctx.arc(0,-36,4.4,0,6.29); ctx.fill();
-  ctx.fillStyle="rgba(255,255,255,0.85)";
-  ctx.beginPath(); ctx.ellipse(-5,-39,6,3,-0.3,0,6.29); ctx.fill();
-  // tail fin rising toward the camera + stabiliser
-  ctx.fillStyle=shade(ac.color,-22);
-  ctx.beginPath(); ctx.moveTo(-9,26); ctx.lineTo(0,-30); ctx.lineTo(9,26); ctx.closePath(); ctx.fill();
-  ctx.fillStyle="#fff3b0"; ctx.beginPath(); ctx.arc(0,-6,5,0,6.29); ctx.fill();
-  ctx.fillStyle=shade(ac.color,-14);
-  ctx.beginPath(); ctx.moveTo(-66,30); ctx.quadraticCurveTo(0,20,66,30); ctx.lineTo(62,39); ctx.quadraticCurveTo(0,30,-62,39); ctx.closePath(); ctx.fill();
-  // faint prop disc beyond the nose
-  ctx.strokeStyle="rgba(245,245,245,0.4)"; ctx.lineWidth=3;
-  ctx.beginPath(); ctx.ellipse(0,-50,24,8,0,0,6.29); ctx.stroke();
+  ctx.moveTo(-16,80);                                    // tail cone, nearest
+  ctx.quadraticCurveTo(-29,26,-26,-18);
+  ctx.quadraticCurveTo(-21,-62,-7,noseY+10);
+  ctx.quadraticCurveTo(0,noseY,7,noseY+10);
+  ctx.quadraticCurveTo(21,-62,26,-18);
+  ctx.quadraticCurveTo(29,26,16,80);
+  ctx.quadraticCurveTo(0,89,-16,80);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle="rgba(40,22,4,0.7)"; ctx.lineWidth=2.2; ctx.stroke();
+  // cheatline stripe down the spine
+  ctx.strokeStyle="rgba(255,243,176,0.85)"; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(0,76); ctx.quadraticCurveTo(2,16,0,-30); ctx.stroke();
+  // --- glass canopy with frame + pilot, ahead of the wing ---
+  var cg3=ctx.createLinearGradient(-18,-78,18,-34);
+  cg3.addColorStop(0,"#e8f8ff"); cg3.addColorStop(0.45,"#8fd0f2"); cg3.addColorStop(1,"#2a6ea8");
+  ctx.fillStyle=cg3;
+  ctx.beginPath(); ctx.ellipse(0,-56,16,22,0,0,6.29); ctx.fill();
+  ctx.strokeStyle="rgba(24,44,66,0.8)"; ctx.lineWidth=2; ctx.stroke();
+  ctx.strokeStyle="rgba(24,44,66,0.55)"; ctx.lineWidth=1.6;
+  ctx.beginPath(); ctx.moveTo(-15,-56); ctx.lineTo(15,-56); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0,-77); ctx.lineTo(0,-35); ctx.stroke();
+  ctx.fillStyle="#8a5a34"; ctx.beginPath(); ctx.arc(0,-51,5.5,0,6.29); ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,0.95)";
+  ctx.beginPath(); ctx.ellipse(-6,-66,6.5,3.2,-0.5,0,6.29); ctx.fill();
+  // --- vertical fin + rudder, closest to camera above the tail cone ---
+  var finG=ctx.createLinearGradient(-13,0,13,0);
+  finG.addColorStop(0,shade(ac.color,-40)); finG.addColorStop(0.5,shade(ac.color,26)); finG.addColorStop(1,shade(ac.color,-40));
+  ctx.fillStyle=finG;
+  ctx.beginPath();
+  ctx.moveTo(-11,78); ctx.quadraticCurveTo(-10,42,-4,14);
+  ctx.quadraticCurveTo(0,5,5,14); ctx.quadraticCurveTo(11,42,11,78);
+  ctx.quadraticCurveTo(0,84,-11,78); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle="rgba(40,22,4,0.7)"; ctx.lineWidth=2; ctx.stroke();
+  ctx.strokeStyle="rgba(40,22,4,0.5)"; ctx.lineWidth=1.6;
+  ctx.beginPath(); ctx.moveTo(0,18); ctx.lineTo(0,76); ctx.stroke();
+  ctx.fillStyle="#fff3b0"; ctx.beginPath(); ctx.arc(0,36,5.5,0,6.29); ctx.fill();
+  ctx.fillStyle="#e8641e"; ctx.beginPath(); ctx.arc(0,36,2.8,0,6.29); ctx.fill();
+  // --- horizontal stabiliser at the tail, nearest the camera ---
+  var tg=ctx.createLinearGradient(0,64,0,88);
+  tg.addColorStop(0,shade(ac.color,20)); tg.addColorStop(1,shade(ac.color,-44));
+  ctx.fillStyle=tg;
+  ctx.beginPath();
+  ctx.moveTo(-80,72); ctx.quadraticCurveTo(-30,62,0,64); ctx.quadraticCurveTo(30,62,80,72);
+  ctx.lineTo(75,84); ctx.quadraticCurveTo(0,74,-75,84); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle="rgba(40,22,4,0.65)"; ctx.lineWidth=2; ctx.stroke();
+  ctx.strokeStyle="rgba(40,22,4,0.5)"; ctx.lineWidth=1.6;
+  ctx.beginPath(); ctx.moveTo(-72,77); ctx.quadraticCurveTo(0,69,72,77); ctx.stroke();
+  // --- blurred propeller disc at the far nose + spinner ---
+  ctx.save();
+  ctx.globalAlpha=0.5;
+  var pg=ctx.createRadialGradient(0,noseY,2,0,noseY,34);
+  pg.addColorStop(0,"rgba(255,255,255,0.75)"); pg.addColorStop(0.7,"rgba(240,240,240,0.3)"); pg.addColorStop(1,"rgba(240,240,240,0)");
+  ctx.fillStyle=pg;
+  ctx.beginPath(); ctx.ellipse(0,noseY,36,11,0,0,6.29); ctx.fill();
+  ctx.globalAlpha=0.65; ctx.strokeStyle="rgba(60,50,40,0.8)"; ctx.lineWidth=2.4;
+  ctx.beginPath(); ctx.ellipse(0,noseY,36,11,0,0,6.29); ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle=shade(ac.color,-30);
+  ctx.beginPath(); ctx.ellipse(0,noseY+2,6,5,0,0,6.29); ctx.fill();
   ctx.restore();
 }
 function drawCockpit(){
-  // pillars + visor
-  ctx.fillStyle="rgba(30,42,54,0.94)";
-  ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(96,0); ctx.lineTo(158,H); ctx.lineTo(0,H); ctx.closePath(); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(W,0); ctx.lineTo(W-96,0); ctx.lineTo(W-158,H); ctx.lineTo(W,H); ctx.closePath(); ctx.fill();
-  ctx.fillRect(0,0,W,50);
+  var ac=AIRCRAFT[G.plane];
+  // wingtips in the lower corners of the windshield
+  ctx.fillStyle=shade(ac.color,-18);
+  ctx.beginPath(); ctx.moveTo(0,H-216); ctx.lineTo(150,H-182); ctx.lineTo(154,H-162); ctx.lineTo(0,H-180); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(W,H-216); ctx.lineTo(W-150,H-182); ctx.lineTo(W-154,H-162); ctx.lineTo(W,H-180); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#ff4a3a"; ctx.beginPath(); ctx.arc(14,H-196,5,0,6.29); ctx.fill();
+  ctx.fillStyle="#3aff7a"; ctx.beginPath(); ctx.arc(W-14,H-196,5,0,6.29); ctx.fill();
+  // nose + blurred prop peeking just above the dashboard
+  var ng=ctx.createLinearGradient(W/2-58,0,W/2+58,0);
+  ng.addColorStop(0,shade(ac.color,-42)); ng.addColorStop(0.5,shade(ac.color,30)); ng.addColorStop(1,shade(ac.color,-42));
+  ctx.fillStyle=ng;
+  ctx.beginPath(); ctx.moveTo(W/2-58,H-150); ctx.quadraticCurveTo(W/2,H-200,W/2+58,H-150); ctx.closePath(); ctx.fill();
+  ctx.save(); ctx.globalAlpha=0.35;
+  ctx.fillStyle="rgba(245,245,245,0.55)";
+  ctx.beginPath(); ctx.ellipse(W/2,H-194,50,8,0,0,6.29); ctx.fill(); ctx.restore();
+  ctx.strokeStyle="rgba(60,50,40,0.4)"; ctx.lineWidth=1.6;
+  ctx.beginPath(); ctx.ellipse(W/2,H-194,50,8,0,0,6.29); ctx.stroke();
+  // slim pillars + header + mirror
+  ctx.fillStyle="rgba(30,42,54,0.96)";
+  ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(54,0); ctx.lineTo(96,H); ctx.lineTo(0,H); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(W,0); ctx.lineTo(W-54,0); ctx.lineTo(W-96,H); ctx.lineTo(W,H); ctx.closePath(); ctx.fill();
+  ctx.fillRect(0,0,W,34);
+  ctx.fillStyle="#22303f"; ctx.beginPath(); ctx.roundRect(W/2-62,40,124,30,8); ctx.fill();
+  ctx.fillStyle="#9fd4ee"; ctx.beginPath(); ctx.roundRect(W/2-56,45,112,20,6); ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,0.7)"; ctx.beginPath(); ctx.ellipse(W/2-24,52,22,4,-0.2,0,6.29); ctx.fill();
   // dashboard
   var dg=ctx.createLinearGradient(0,H-200,0,H);
   dg.addColorStop(0,"#3a5068"); dg.addColorStop(1,"#1d2c3c");
@@ -850,11 +1133,11 @@ function drawCockpit(){
   ctx.fillStyle="#e8641e"; ctx.beginPath(); ctx.arc(W/2+G.bank*36,H-52+G.pitch*14,9,0,6.29); ctx.fill();
 }
 function drawBirds(){
-  ctx.strokeStyle="rgba(40,50,60,0.75)"; ctx.lineWidth=2.4;
+  ctx.strokeStyle="rgba(24,36,48,0.9)"; ctx.lineWidth=3;
   for(var i=0;i<5;i++){
     var bx=((i*331+G.t*(14+i*3))%(W+160))-80, by=90+((i*67)%150)+Math.sin(G.t*2+i)*6;
-    var flap=Math.sin(G.t*9+i*2)*5;
-    ctx.beginPath(); ctx.moveTo(bx-11,by+flap); ctx.quadraticCurveTo(bx,by-4,bx,by); ctx.quadraticCurveTo(bx,by-4,bx+11,by+flap); ctx.stroke();
+    var flap=Math.sin(G.t*9+i*2)*6;
+    ctx.beginPath(); ctx.moveTo(bx-15,by+flap); ctx.quadraticCurveTo(bx,by-5,bx,by); ctx.quadraticCurveTo(bx,by-5,bx+15,by+flap); ctx.stroke();
   }
 }
 function panel(x,y,w,h){
@@ -880,12 +1163,14 @@ function drawHUD(){
   ctx.fillText(Math.round(G.speed*3.6)+" km/h",W-254,82);
   ctx.fillStyle="#cfe4f2"; ctx.font="bold 17px Trebuchet MS";
   ctx.fillText("Wind "+(c.wind>=0?"→ ":"← ")+Math.abs(c.wind).toFixed(1)+" m/s",W-254,112);
-  // course progress (top-centre)
-  panel(W/2-190,14,380,86);
-  ctx.fillStyle="#ffe9a8"; ctx.font="bold 16px Trebuchet MS"; ctx.textAlign="center";
-  ctx.fillText(c.name.toUpperCase(),W/2,40);
-  ctx.fillStyle="#fff"; ctx.font="bold 26px Trebuchet MS";
-  ctx.fillText("Rings "+G.ringsHit+"/"+c.rings.length+"   ⏱ "+fmtTime(G.time),W/2,74);
+  // course progress (top-centre) with the game title kept small up top
+  panel(W/2-205,14,410,104);
+  ctx.fillStyle="#ffc94e"; ctx.font="bold 21px Trebuchet MS"; ctx.textAlign="center";
+  ctx.fillText("THERMAL DEBT",W/2,40);
+  ctx.fillStyle="#ffe9a8"; ctx.font="bold 14px Trebuchet MS";
+  ctx.fillText(c.name.toUpperCase(),W/2,62);
+  ctx.fillStyle="#fff"; ctx.font="bold 25px Trebuchet MS";
+  ctx.fillText("Rings "+G.ringsHit+"/"+c.rings.length+"   ⏱ "+fmtTime(G.time),W/2,94);
   ctx.textAlign="left";
   // energy / altitude debt (bottom-left)
   panel(16,H-116,330,100);
@@ -922,24 +1207,23 @@ function drawHUD(){
     ctx.textAlign="left";
   }
   if(G.stalled){ ctx.fillStyle="#ff5e4e"; ctx.font="bold 34px Trebuchet MS"; ctx.textAlign="center"; ctx.fillText("STALL — DIVE!",W/2,170); ctx.textAlign="left"; }
-  if(G.msgT>0){ ctx.fillStyle="rgba(16,26,36,0.82)"; ctx.beginPath(); ctx.roundRect(W/2-330,116,660,40,10); ctx.fill();
-    ctx.fillStyle="#ffe9a8"; ctx.font="bold 19px Trebuchet MS"; ctx.textAlign="center"; ctx.fillText(G.msg,W/2,143); ctx.textAlign="left"; }
+  if(G.msgT>0){ ctx.fillStyle="rgba(16,26,36,0.82)"; ctx.beginPath(); ctx.roundRect(W/2-330,128,660,38,10); ctx.fill();
+    ctx.fillStyle="#ffe9a8"; ctx.font="bold 19px Trebuchet MS"; ctx.textAlign="center"; ctx.fillText(G.msg,W/2,154); ctx.textAlign="left"; }
 }
-// Cover banner (demo scene 1 only): the title, the law and the honest
-// content scale, sized to stay readable when the cover is shrunk to 160 px.
+// Cover strip (demo scene 1 only): a slim title pill under the HUD so the
+// action — big plane inside the thermal, gold ring ahead — owns the frame.
+// The title also lives small in the top HUD panel; nothing covers centre.
 function drawCoverBanner(){
-  var bw=1020, bh=148, bx=W/2-bw/2, by=160;
+  var bw=790, bh=58, bx=W/2-bw/2, by=176;
   ctx.save();
-  ctx.fillStyle="rgba(12,22,34,0.90)";
-  ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,16); ctx.fill();
-  ctx.strokeStyle="#ffc94e"; ctx.lineWidth=4; ctx.stroke();
+  ctx.fillStyle="rgba(12,22,34,0.88)";
+  ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,14); ctx.fill();
+  ctx.strokeStyle="#ffc94e"; ctx.lineWidth=3; ctx.stroke();
   ctx.textAlign="center";
-  ctx.fillStyle="#ffe9a8"; ctx.font="bold 62px Trebuchet MS";
-  ctx.fillText("THERMAL DEBT",W/2,by+60);
-  ctx.fillStyle="#ffd98a"; ctx.font="bold 20px Trebuchet MS";
-  ctx.fillText("ALTITUDE IS BORROWED — CLIMB ONLY WHERE THE SUN PAYS, DIVE TO BUY SPEED",W/2,by+90);
-  ctx.fillStyle="#ffffff"; ctx.font="bold 32px Trebuchet MS";
-  ctx.fillText("144 COURSES · 5 AIRCRAFT · 24 UPGRADES · 60 MEDALS",W/2,by+128);
+  ctx.fillStyle="#ffe9a8"; ctx.font="bold 21px Trebuchet MS";
+  ctx.fillText("CLIMB ONLY WHERE THE SUN PAYS — DIVE TO BUY SPEED",W/2,by+26);
+  ctx.fillStyle="#ffffff"; ctx.font="bold 17px Trebuchet MS";
+  ctx.fillText("144 COURSES · 5 AIRCRAFT · 24 UPGRADES · 60 MEDALS",W/2,by+48);
   ctx.textAlign="left";
   ctx.restore();
 }
@@ -949,15 +1233,23 @@ function render(){
   var g=ctx.createLinearGradient(0,0,0,H);
   g.addColorStop(0,R.sky[0]); g.addColorStop(0.55,R.sky[1]); g.addColorStop(1,R.sky[2]);
   ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-  // sun with glow, drifting against the bank so the world feels steered
+  // sun with layered glare + lens flare, drifting against the bank
   var sunX=Math.max(90,Math.min(W-90, W*0.80-G.z*0.35)), sunY=188-G.pitch*40;
-  var sg=ctx.createRadialGradient(sunX,sunY,8,sunX,sunY,150);
-  sg.addColorStop(0,"rgba(255,250,210,0.95)"); sg.addColorStop(0.25,"rgba(255,240,170,0.55)"); sg.addColorStop(1,"rgba(255,240,170,0)");
-  ctx.fillStyle=sg; ctx.beginPath(); ctx.arc(sunX,sunY,150,0,6.29); ctx.fill();
-  ctx.fillStyle=R.sun; ctx.beginPath(); ctx.arc(sunX,sunY,34,0,6.29); ctx.fill();
+  var sg=ctx.createRadialGradient(sunX,sunY,8,sunX,sunY,170);
+  sg.addColorStop(0,"rgba(255,252,225,0.98)"); sg.addColorStop(0.22,"rgba(255,242,175,0.6)"); sg.addColorStop(1,"rgba(255,240,170,0)");
+  ctx.fillStyle=sg; ctx.beginPath(); ctx.arc(sunX,sunY,170,0,6.29); ctx.fill();
+  ctx.fillStyle=R.sun; ctx.beginPath(); ctx.arc(sunX,sunY,32,0,6.29); ctx.fill();
+  ctx.strokeStyle="rgba(255,246,200,0.28)"; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(sunX-120,sunY); ctx.lineTo(sunX+120,sunY); ctx.stroke();
+  for(var fi=1;fi<=3;fi++){
+    var fx=sunX+(W/2-sunX)*fi*0.22, fy=sunY+(H*0.5-sunY)*fi*0.22;
+    ctx.strokeStyle="rgba(255,240,190,"+(0.2-fi*0.045)+")"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(fx,fy,10+fi*9,0,6.29); ctx.stroke();
+  }
+  drawSkyClouds(c);
   // far mountain ridges on the horizon, then the real terrain below
-  ridgeLine(0.10, horizonY()+34, 44, c.seed+5, R.far, "rgba(255,255,255,0.55)", 0.85);
-  ridgeLine(0.26, horizonY()+74, 56, c.seed+9, R.mid, "rgba(255,233,168,0.6)", 0.9);
+  ridgeLine(0.10, horizonY()+34, 44, c.seed+5, R.far, "rgba(255,255,255,0.55)", 0.9);
+  ridgeLine(0.26, horizonY()+74, 56, c.seed+9, R.mid, "rgba(255,233,168,0.6)", 0.95);
   drawTerrain(c);
   drawThermalsChase(c);
   drawCloudsChase(c);
@@ -970,7 +1262,7 @@ function render(){
     ctx.beginPath(); ctx.arc(pp[0],pp[1],p.r,0,6.29); ctx.fill(); ctx.globalAlpha=1;
   }
   if(G.cockpit) drawCockpit(); else drawPlaneRear();
-  if(G.mode==="fly"||G.mode==="pause"||DEMO) drawHUD();
+  if(G.mode==="fly"||G.mode==="pause") drawHUD();
   if(DEMO===1) drawCoverBanner();
 }
 
@@ -1046,32 +1338,42 @@ function showResult(landed, medal, credits, t){
 function setupDemo(scene){
   hideMenus();
   G.cockpit=false;
-  if(scene===1){ // cover: chase view, banked climb toward a glowing thermal, ring ahead
+  if(scene===1){ // cover: big plane climbing inside the thermal, rings layered ahead
     startCourse(0,0);
     var th=G.course.thermals[0];
-    th.w=305;
-    G.x=th.x-95; G.z=th.z; G.y=368; G.pitch=0.26; G.bank=0.38; G.speed=36; G.vario=3.4; G.liftNow=th.str;
+    th.w=215;
+    G.x=th.x-150; G.z=th.z; G.y=368; G.pitch=0.20; G.bank=0.30; G.speed=36; G.vario=3.4; G.liftNow=th.str;
     G.ringIdx=1; G.ringsHit=1; G.course.rings[0].hit=true; G.course.rings[0].x=G.x-520; G.time=42;
-    G.course.rings[1].x=G.x+310; G.course.rings[1].y=G.y+26; G.course.rings[1].z=G.z+10;
+    G.course.rings[1].x=G.x+265; G.course.rings[1].y=G.y+30; G.course.rings[1].z=G.z+6;
+    G.course.rings[2].x=G.x+545; G.course.rings[2].y=G.y+88; G.course.rings[2].z=G.z+88;
+    for(var ci3=0;ci3<G.course.clouds.length;ci3++) G.course.clouds[ci3].z+=280;
     G.camY=G.y; G.msg="LIFT! The sun is paying — spiral to climb"; G.msgT=99;
   } else if(scene===2){ // dive: chase view buying speed toward a low ring in Ember Gorge
     startCourse(17,3);
-    G.x=1500; G.z=24; G.y=438; G.pitch=-0.52; G.bank=-0.24; G.speed=68; G.vario=-9.5;
+    G.x=1500; G.z=24; G.y=438; G.pitch=-0.52; G.bank=-0.24; G.speed=72; G.vario=-9.5;
     G.ringIdx=2; G.ringsHit=2; G.course.rings[0].hit=true; G.course.rings[1].hit=true; G.time=67;
-    G.course.rings[2].x=G.x+350; G.course.rings[2].y=G.y-72; G.course.rings[2].z=G.z-28; G.course.rings[1].x=G.x-560;
+    G.course.rings[2].x=G.x+285; G.course.rings[2].y=G.y-64; G.course.rings[2].z=G.z-24; G.course.rings[1].x=G.x-560;
+    G.course.rings[3].x=G.x+565; G.course.rings[3].y=G.y-110; G.course.rings[3].z=G.z-52;
+    for(var ti3=0;ti3<G.course.thermals.length;ti3++){
+      var thx=G.course.thermals[ti3];
+      if(thx.x>G.x-60&&thx.x<G.x+520) thx.z=G.z+175;
+    }
     G.camY=G.y; G.msg="Diving trades altitude for speed"; G.msgT=99;
   } else if(scene===3){ // cockpit view on final approach over the runway
     startCourse(2,2);
     var c=G.course;
     G.cockpit=true;
-    G.x=c.runwayX-400; G.z=4; G.y=groundH2(c,G.x,G.z)+98; G.pitch=-0.08; G.bank=0.05; G.speed=27; G.vario=-1.6;
+    G.x=c.runwayX-330; G.z=4; G.y=groundH2(c,G.x,G.z)+84; G.pitch=-0.08; G.bank=0.05; G.speed=27; G.vario=-1.6;
     G.ringIdx=c.rings.length; G.ringsHit=c.rings.length;
     for(var i=0;i<c.rings.length;i++) c.rings[i].hit=true;
     G.time=c.gold-12; G.camY=G.y; G.msg="Final approach — gentle sink, low speed"; G.msgT=99;
-  } else { // scene 4: menu over a living chase-view sky in Aurora Fjord
+  } else { // scene 4: menu beside a living chase-view sky in Aurora Fjord
     startCourse(115,4);
     var th4=G.course.thermals[1]||G.course.thermals[0];
-    G.x=th4.x-150; G.z=th4.z; G.y=352; G.pitch=0.20; G.bank=0.3; G.speed=33; G.vario=2.8; G.liftNow=th4.str; G.camY=G.y;
+    th4.w=215;
+    G.x=th4.x-150; G.z=th4.z-60; G.y=352; G.pitch=0.20; G.bank=0.3; G.speed=33; G.vario=2.8; G.liftNow=th4.str; G.camY=G.y;
+    G.ringIdx=1; G.ringsHit=1; G.course.rings[0].hit=true; G.course.rings[0].x=G.x-520; G.time=38;
+    G.course.rings[1].x=G.x+300; G.course.rings[1].y=G.y+26; G.course.rings[1].z=G.z+112;
     G.mode="menu"; showMenu("courses");
   }
   G.mode = scene===4 ? "menu" : "fly";
